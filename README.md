@@ -8,8 +8,9 @@ YAML the mind map viewer uses.
 
 | Page | What it is |
 |---|---|
-| `terminology.html` | Every node as a readable, searchable glossary with a KPI toggle in one self-contained file (every entry is static HTML, zero external requests). Deep links are hashes: `#<slug>` for a term, `#kpi` / `#kpi/<slug>` for KPI mode. Works identically hosted, on `file://`, and pasted into WordPress. |
+| `terminology.html` | Every node as a readable, searchable glossary with a KPI toggle in one self-contained file (every entry is static HTML, zero external requests). Deep links are hashes: `#<slug>` for a term, `#letter/<L>` for one letter, `#kpi` / `#kpi/<slug>` for KPI mode. Inside the WordPress embed iframe it reads and writes the parent page URL. Works identically hosted, on `file://`, and pasted into WordPress. |
 | `terminology.md`, `kpis.md` | Generated Markdown views of the same data (glossary A-Z; KPIs grouped by branch) for LLM/RAG ingestion, docs and Obsidian. Written by `scripts/pin_data.py`; never hand-edited. Each entry carries an `<a id="slug">` anchor matching the page's `#slug`. |
+| `data/seen_in.yaml` | Hand-edited "As seen in" map: published Tokenomics Foundation assets (title + URL) and the entry slugs that use them. `scripts/pin_data.py` renders one "As seen in:" line per listed entry on the page and in the Markdown views, and fails on unknown slugs or assets, non-canonical asset URLs, and anchors on `top_level` assets (What Is AI Tokenomics is always linked as the page itself). Edit it, then re-run `pin_data.py` with the current version, then `scripts/check_seen_in.py` (network) to confirm every asset and hand-written site link is live, unredirected, and its own `rel="canonical"`. |
 | `kiosk.html` | Portrait 1080x1920 event kiosk (from the `kiosk-mode` branch of `tokenomics_mindmap`). Loads the pinned data version and reads node `Type`. |
 | `explorer/` | Mind Map Explorer: an MCP server over the pinned mind map plus a chat page where an agent places plain-language descriptions in the map. Needs a server process; not a GitHub Pages page. See `explorer/README.md`. |
 

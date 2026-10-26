@@ -164,6 +164,8 @@ Libraries providing the loop, memory, and tool plumbing, which set defaults that
 
 Multi-step, tool-using workflows that can multiply token consumption.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Big-T Notation](https://www.tokeneconomics.com/projects/big-t-notation/)
+
 <a id="tokenomics-consumption-optimization-ai-memory-knowledge-injection-patterns-agentic-rag"></a>
 ### Agentic RAG
 
@@ -184,6 +186,8 @@ Intermediaries offering many models behind one interface, adding routing and fai
 **Concept** &middot; Tokenomics > Production > Hardware > Capacity > Facilities > AI factory
 
 A facility designed end to end to produce AI rather than house servers: power, cooling, accelerators, and networking engineered as one system whose output is intelligence.
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/)
 
 <a id="tokenomics-consumption-optimization-ai-memory"></a>
 ### AI memory
@@ -313,6 +317,8 @@ Whether retrieval, storage, guardrails, and human review count toward the unit c
 
 For a claim and a cost to compose into a return, TCA has to land on the same workload boundary as the outcome. The value side defines the grain; the requirement is stated here and the solution is being built separately.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-production-model-architecture-modality-audio-speech"></a>
 ### Audio / speech
 
@@ -384,6 +390,8 @@ A pretrained model with no instruction tuning, which completes text rather than 
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Measurement > Baseline
 
 The comparison a value claim rests on, ideally the best available alternative rather than a stale before-AI state. Baselines go stale quickly and created processes may have none.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-consumption-workloads-use-cases-batch-offline-jobs"></a>
 ### Batch / offline jobs
@@ -527,6 +535,8 @@ Two constants controlling term frequency saturation and document length normaliz
 
 Only a dollar-denominated result can reach a destination; a claim that stops at Net or converts into a non-dollar unit is reported and has no destination. Evidence marks say what kind of argument a claim requires: a ledger line, a counterfactual, an expected loss, or attribution.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-outcomes-value-measurement-bounded-proof-of-value-project"></a>
 ### Bounded proof-of-value project
 
@@ -563,6 +573,8 @@ The choice between training a model, fine-tuning one, and getting the same resul
 **Concept** &middot; Tokenomics > Value > Business Case > Build vs buy
 
 Whether to self-host or use a managed provider.
+
+As seen in: [Tokenomics Brief #16: Routing Wars](https://www.tokeneconomics.com/insights/podcast-16-of-tokenomics-brief-routing-wars-tokenomics-in-action/)
 
 <a id="tokenomics-consumption-workloads-use-cases-workload-characteristics-burstiness"></a>
 ### Burstiness
@@ -622,12 +634,16 @@ Shrinking stored KV data to fit more requests in memory.
 
 The fraction of prompt spend caching actually avoided: one minus actual prompt cost over the uncached-equivalent cost, the dollar-shaped readout of the ratios above.
 
+As seen in: [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/)
+
 <a id="tokenomics-consumption-optimization-caching-cache-measurement-cache-hit-rate"></a>
 ### Cache hit rate
 
 **KPI** &middot; Tokenomics > Consumption > Optimization > Caching > Cache measurement > Cache hit rate
 
 Cache-read tokens over all input tokens (reads, writes, and uncached): coverage, driven mostly by prompt ordering, which can look healthy while the payback stays under break-even.
+
+As seen in: [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/#tcMonitoring)
 
 <a id="tokenomics-value-unit-economics-cost-drivers-cache-hit-rate"></a>
 ### Cache hit rate
@@ -812,6 +828,8 @@ Fixed windows of guaranteed accelerator capacity bought in advance, a middle gro
 
 Same people produce more. Individually nice-to-haves, in aggregate often the largest line. For a non-profit or mission-driven organization this is usually where the gain lands: the same staff deliver more of the mission, measured in the organization's own output unit, such as cases handled or grants processed. Whether freed capacity counts as realized benefit is decided at the Net part of the claim chain, not here.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-consumption-purchase-options-price-axes-capacity-pricing"></a>
 ### Capacity pricing
 
@@ -916,6 +934,8 @@ Stopping calls to a failing dependency for a period, which prevents paying repea
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Measurement > Claim chain
 
 The how-to workflow, in four parts rather than layers, since layer is reserved for the technical stack. Observe gathers the inputs, all in one unit. Net turns them into one number in that unit. Convert carries the net number into another unit and can repeat. Book names where a dollar-denominated result lands. Many claims stop after Net, and a claim that stops there is complete.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-consumption-access-delivery-client-side-resilience"></a>
 ### Client-side resilience
@@ -1120,6 +1140,8 @@ Aligns to a written set of principles via model-generated critiques and revision
 
 Owns delivering AI services: how much is consumed, where the waste lives, and how to serve efficiently without degrading outcomes.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Personas and Operating Model Map](https://www.tokeneconomics.com/projects/personas-and-operating-model-map/)
+
 <a id="tokenomics-production-training-evaluation-contamination"></a>
 ### Contamination
 
@@ -1183,6 +1205,8 @@ Accumulated stale or contradictory context degrading answers over a long session
 
 The maximum tokens a model can process in one request, bounding prompt and memory cost.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Big-T Notation (paper)](https://www.tokeneconomics.com/projects/big-t-notation-paper/)
+
 <a id="tokenomics-consumption-prompt-context-engineering-context-window-management"></a>
 ### Context window management
 
@@ -1218,12 +1242,16 @@ Dynamically adds and removes requests mid-flight to maximize throughput.
 
 The optional, repeatable hop from a net observation into hours, headcount, or money. Conversion operates on the net and never on the gross; each hop carries its own confidence and confidence compounds downward; the claim names its hop count, and a claim beyond the hop threshold the organization sets is reported, not booked. Defensibility lives here, not at the destination.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-production-hardware-capacity-power-cooling"></a>
 ### Cooling
 
 **Concept** &middot; Tokenomics > Production > Hardware > Capacity > Power > Cooling
 
 Heat removal systems required to keep dense accelerators running.
+
+As seen in: [The Seven-Layer Tokenomics Stack (paper) (L1)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/)
 
 <a id="tokenomics-consumption-optimization-agentic-sub-agents-orchestration-coordination-overhead"></a>
 ### Coordination overhead
@@ -1246,12 +1274,16 @@ Viable only when the knowledge set fits inside the context window, which makes c
 
 Spend that does not occur. Spend that went down is visible on an invoice, spend never incurred is a counterfactual. Spans most of the range by itself.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-outcomes-value-measurement-cost-boundary"></a>
 ### Cost boundary
 
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Measurement > Cost boundary
 
 A value claim nets the costs the AI creates inside the workload: review, triage, rework, supervision, escalation. It does not net the costs the AI consumes, which are TCA under the Business Case and compose later. The test is the baseline's own unit: if the baseline was 45 minutes of human review, triage time is human review time and nets before conversion; the GPU bill is not, so it belongs to TCA.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-value-unit-economics-cost-denominators"></a>
 ### Cost denominators
@@ -1329,6 +1361,8 @@ Total cost divided by every attempt at a real task, successes and failures alike
 **KPI** &middot; Tokenomics > Value > Unit Economics > Cost denominators > Cost per token
 
 The rawest measure, useful for comparing infrastructure and nearly useless for comparing products.
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [The Seven-Layer Tokenomics Stack (L1)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/)
 
 <a id="tokenomics-value-business-outcomes-outcome-kpis-cost-per-user"></a>
 ### Cost per user
@@ -1816,6 +1850,8 @@ The footprint of manufacturing and disposing of hardware, separate from the cost
 
 Candidate tenth category, renamed from Job Satisfaction to name the actual I-O psychology construct. An AI program changes engagement along three facets, of which the claim carries only the behavioral top line: retention rates, productivity, and counterproductive work behaviors such as withdrawal or sabotage, measured with engagement surveys and incident reports. No forced conversion: the defensible move is to report it, not book it.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-production-serving-performance-end-to-end-latency"></a>
 ### End-to-end latency
 
@@ -2013,6 +2049,8 @@ The floor is a binary pass signal for the AI output; the Product Quality categor
 **Concept** &middot; Tokenomics > Consumption > Observability > Standards / Open Specifications > FOCUS
 
 The open specification for normalizing billing and usage data across providers, which makes cross-vendor comparison possible.
+
+As seen in: [What FOCUS 1.5 Does for AI Cost](https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/)
 
 <a id="tokenomics-production-training-quantization-precision-formats-fp8"></a>
 ### FP8
@@ -2233,6 +2271,8 @@ Small models that screen input or output, adding a fixed per-request cost to eve
 
 Controls that keep output safe and correct, some of which cost extra tokens. Consumption owns enforcement and the measurement machinery; what counts as acceptable is the Quality Floor, owned by Value.
 
+As seen in: [The Seven-Layer Tokenomics Stack (paper) (L5)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/)
+
 ## H
 
 <a id="tokenomics-consumption-guardrails-hallucination-control"></a>
@@ -2262,6 +2302,8 @@ Changes in accelerator, power, and facility cost eventually reaching published r
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Measurement > Claim chain > Net > Harm from misses
 
 The Quality Floor makes bad output not count; it does not make bad output cost nothing. An incorrect resolution or a compliance miss is net negative, not merely zero, and the damage is subtracted here in the baseline's unit. Most claims carry zero on this line; risk-bearing workloads do not.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-consumption-optimization-agentic-waste-attribution-harness-overhead"></a>
 ### Harness overhead
@@ -2451,6 +2493,8 @@ Work done once over the corpus and repeated on every rebuild, paid in full befor
 
 Software that runs models to serve tokens.
 
+As seen in: [The Seven-Layer Tokenomics Stack (paper) (L3)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/)
+
 <a id="tokenomics-production-serving-inference-optimization"></a>
 ### Inference Optimization
 
@@ -2616,6 +2660,8 @@ A Kubernetes-native platform for serving models.
 
 Stored attention keys and values that let the model skip recomputing past tokens, the dominant inference memory cost.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/#tcTheOneThing)
+
 Sources: <https://arxiv.org/abs/2309.06180>
 
 <a id="tokenomics-production-training-quantization-what-gets-quantized-kv-cache-quantization"></a>
@@ -2641,12 +2687,16 @@ A shared, persistent storage layer that holds KV cache beyond device and host me
 
 AI does part of the task and the human stays in the loop. The gain shows up as throughput or hours per unit before it shows up as headcount, measured against the human alone.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-outcomes-value-categorization-labor-automation"></a>
 ### Labor Automation
 
 **KPI** &middot; Tokenomics > Value > Business Outcomes > Value Categorization > Labor Automation
 
 AI does the task end to end. Trivial to compute and hardest to defend: needs the best-of-either baseline and a cleared quality gate, and raises who owns the decision once the human is out of the loop.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-production-tokenization-efficiency-language-disparity-non-english-cost-premium"></a>
 ### Language disparity (non-English cost premium)
@@ -2885,6 +2935,8 @@ Embeddings trained so a truncated prefix stays usable, letting dimensions be cut
 
 What a claim looks like at each stage of running the chain. Crawl: a net delta in native units with a stated baseline and floor, stopping at Net. Walk: adds the conversion chain and a named destination, running through Book. Run: composes the claim against TCA for a return, which needs cost at the same attribution grain.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-consumption-optimization-agentic-tool-and-protocol-layer-mcp-model-context-protocol"></a>
 ### MCP (Model Context Protocol)
 
@@ -3083,6 +3135,8 @@ A trained model depreciates as better base models arrive, shortening the window 
 
 Choosing the right model for each task to balance quality and cost, the portfolio decision made at design time; Routing applies the same criteria per request at run time.
 
+As seen in: [The Seven-Layer Tokenomics Stack (paper) (L4)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/)
+
 <a id="tokenomics-consumption-optimization-agentic-sub-agents-orchestration-model-tiering"></a>
 ### Model tiering
 
@@ -3278,6 +3332,8 @@ Data movement within and between machines.
 
 Something not previously possible, with no prior state to measure against. The claim is about viability rather than delta: name the alternative you chose not to build.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-production-model-architecture-heads-and-objectives-next-token-prediction"></a>
 ### Next-token prediction
 
@@ -3335,6 +3391,8 @@ Visibility into the usage, cost, and quality of AI systems.
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Measurement > Claim chain > Observe
 
 The inputs, each denominated in the baseline's unit: scope, baseline, observed state, Quality Floor, cost created, and provenance. Cost created is the review, triage, rework, supervision, and escalation the AI adds inside the workload, expressed in the baseline's unit.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-consumption-workloads-use-cases-vision-workloads-ocr-document-parsing"></a>
 ### OCR / document parsing
@@ -3748,6 +3806,8 @@ Separates the compute-heavy prefill phase from the memory-bound decode phase for
 
 Reusing the cached computation of shared prompt prefixes across requests.
 
+As seen in: [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/)
+
 <a id="tokenomics-consumption-optimization-caching-provider-side-prompt-caching-prefix-stability"></a>
 ### Prefix stability
 
@@ -3825,6 +3885,8 @@ How compute capacity is acquired.
 
 Fewer defects, less rework, better product. Quality of the work the business ships, deliberately renamed from Output Quality to keep it from being confused with the Quality Floor signal. Measurable only once the workload has a defined floor and instrumentation.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-outcomes-value-measurement-product-versus-internal-posture"></a>
 ### Product versus internal posture
 
@@ -3838,6 +3900,8 @@ Restored as the what of common AI task types: Product AI is customer-facing and 
 **Concept** &middot; Tokenomics > Production
 
 The supply side of AI. Energy, capital resources, and the economics of building and running AI in production. How capacity is planned, costed, and brought online.
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Personas and Operating Model Map](https://www.tokeneconomics.com/projects/personas-and-operating-model-map/)
 
 <a id="tokenomics-consumption-guardrails-production-evals"></a>
 ### Production evals
@@ -3946,6 +4010,8 @@ Vendor caching of repeated prompt prefixes at a discounted rate, billed through 
 
 A transparent pass-through on the request path: it forwards every call unchanged, collects metadata, and enforces network-level concerns such as rate limits and retries. It makes no model decision; the caller's chosen model is the model that answers.
 
+As seen in: [The Seven-Layer Tokenomics Stack (paper) (L5)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/)
+
 <a id="tokenomics-production-training-quantization-method-ptq-post-training-quantization"></a>
 ### PTQ (Post-Training Quantization)
 
@@ -4011,6 +4077,8 @@ Indicators tracking response quality and speed.
 
 The pass bar for acceptable output on a specific workload: quality is the gate, not a multiplier. Value only counts when output clears the floor, cheap output that misses it is waste, and full utilization of a model that misses it is waste rather than efficiency.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-production-training-quantization-quality-impact"></a>
 ### Quality impact
 
@@ -4024,6 +4092,8 @@ How to tell what a precision reduction actually cost.
 **Concept** &middot; Tokenomics > Production > Training > Quantization
 
 Reducing the numeric precision of weights and activations to shrink cost.
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [The Seven-Layer Tokenomics Stack (L4)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/)
 
 <a id="tokenomics-production-serving-inference-optimization-quantized-inference"></a>
 ### Quantized inference
@@ -4169,6 +4239,8 @@ Provider controls that trade answer quality against how many reasoning tokens ar
 
 Intermediate tokens a reasoning model produces before its answer, usually billed even when not shown to the user.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Big-T Notation (paper)](https://www.tokeneconomics.com/projects/big-t-notation-paper/), [What FOCUS 1.5 Does for AI Cost](https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/)
+
 <a id="tokenomics-consumption-optimization-ai-memory-retrieval-mechanics-result-fusion-rank-based-fusion-reciprocal-rank-fusion-rrf"></a>
 ### Reciprocal Rank Fusion (RRF)
 
@@ -4198,6 +4270,8 @@ Structured adversarial testing before and after release, which finds failure mod
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Measurement > Claim chain > Net > Redeployment
 
 Freed capacity that was not redeployed nets to zero realized benefit. It is tracked as an FTE estimate, not claimed, until the capacity is spent on work that produces an outcome. This applies to every labor category, not only capacity gain.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-consumption-optimization-agentic-token-amplification-reflection-loops"></a>
 ### Reflection loops
@@ -4406,6 +4480,8 @@ Tokens read from cache divided by tokens written to cache over the same window: 
 
 Revenue that would not exist without the AI. The number already sits in a ledger, so the argument is attribution rather than measurement.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-production-training-post-training-alignment-reward-models"></a>
 ### Reward models
 
@@ -4426,6 +4502,8 @@ Discounting expected return for model, vendor, and regulatory uncertainty.
 **KPI** &middot; Tokenomics > Value > Business Outcomes > Value Categorization > Risk Reduction
 
 Exposure, liability, or security posture materially improved. The value is a loss that did not occur, so the claim rests on an expected-loss estimate and should say so plainly.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-production-training-post-training-alignment-rlaif"></a>
 ### RLAIF
@@ -4490,6 +4568,8 @@ Rescaling rotary position frequencies so a model handles sequences longer than i
 
 The decision layer: picks which model or serving path handles each request from request properties or rules, such as query complexity, cache continuity, or right-sizing to capability tiers. It puts traffic on the rails rather than holding it.
 
+As seen in: [The Seven-Layer Tokenomics Stack (paper) (L5)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/)
+
 <a id="tokenomics-production-model-architecture-family-mixture-of-experts-moe-router-gating"></a>
 ### Router / gating
 
@@ -4510,6 +4590,8 @@ Classification adds its own latency and tokens, and spreading traffic across mod
 **Concept** &middot; Tokenomics > Consumption > Optimization > Routing
 
 Directing each request to the model or serving path that meets the task's quality bar at the lowest cost, the decision layer over a mixed portfolio of hosted and open-weight models. A router answers the cost question against a quality bar set elsewhere; it does not define the bar.
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [The Seven-Layer Tokenomics Stack (L5)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/), [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/#tcModelSwitching), [Tokenomics Brief #16: Routing Wars](https://www.tokeneconomics.com/insights/podcast-16-of-tokenomics-brief-routing-wars-tokenomics-in-action/)
 
 <a id="tokenomics-consumption-optimization-routing-routing-and-caching-interaction"></a>
 ### Routing and caching interaction
@@ -4895,6 +4977,8 @@ Automatic speech recognition, usually priced per second or minute of audio rathe
 
 Faster delivery of changes. Cycle time is usually available, what a week of earlier delivery is worth usually is not. Resolves into revenue pulled forward or spend avoided. For software, release-level throughput and lead time are the observable forms of this category.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-consumption-demand-spend-predictability"></a>
 ### Spend predictability
 
@@ -5158,6 +5242,8 @@ Code generation and creative summarization have different correctness criteria, 
 
 The Total Cost of AI across tokens, hardware, power, licensing, and the labor to build and operate the AI platform. A value claim does not net these; see Cost boundary under Value Measurement for the boundary and the grain at which a claim and a cost compose into a return.
 
+As seen in: [Total Cost of AI (TCA)](https://www.tokeneconomics.com/insights/total-cost-of-ai-tca/)
+
 <a id="tokenomics-consumption-observability-telemetry-sources"></a>
 ### Telemetry sources
 
@@ -5332,6 +5418,8 @@ Research directions that learn dynamic byte groupings instead of a fixed vocabul
 **Concept** &middot; Tokenomics
 
 AI Tokenomics (i.e., "AI Economics") is the discipline of converting energy and capital into AI capabilities and efficiently consuming that intelligence across the organization, to realize measurable business value. (Draft v0.5.2, September 2026)
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/)
 
 <a id="tokenomics-value-unit-economics-efficiency-ratios-tokens-per-dollar"></a>
 ### Tokens per dollar
@@ -5545,6 +5633,8 @@ Architectures where host and accelerator share an address space, changing what f
 
 The per-unit costs and efficiency ratios behind token spend.
 
+As seen in: [Enterprise Tokenomics in Practice at MetLife](https://www.tokeneconomics.com/insights/enterprise-tokenomics-in-practice-at-metlife/)
+
 <a id="tokenomics-value-business-outcomes-value-measurement-unit-of-measure"></a>
 ### Unit of measure
 
@@ -5603,6 +5693,8 @@ Measuring how fully hardware is used, the key to cost efficiency.
 
 Owns the last part of Tokenomics, measuring the business value AI produces so investment is judged on outcomes rather than cost alone. Cost and utilization arrive from Production and Consumption as supporting scaffolding, not as the claim itself.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Personas and Operating Model Map](https://www.tokeneconomics.com/projects/personas-and-operating-model-map/), [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-case-value-case-gate"></a>
 ### Value case gate
 
@@ -5616,6 +5708,8 @@ A measurable value case before a new workload goes live: what the process costs 
 **Concept** &middot; Tokenomics > Value > Business Outcomes > Value Categorization
 
 What the AI produces, framed for conversation rather than fixed. The fusion draft groups the ten categories by how the number is produced: direct dollar wins, labor categories estimated in hours or FTE, and reported outcomes. The groups differ in method, not worth, and no category outranks another.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-value-business-outcomes-value-measurement-value-claim-components"></a>
 ### Value claim components

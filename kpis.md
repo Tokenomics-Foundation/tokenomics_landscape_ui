@@ -27,12 +27,16 @@ The static target set by one price sheet: (write price multiple minus 1) over (1
 
 The fraction of prompt spend caching actually avoided: one minus actual prompt cost over the uncached-equivalent cost, the dollar-shaped readout of the ratios above.
 
+As seen in: [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/)
+
 <a id="tokenomics-consumption-optimization-caching-cache-measurement-cache-hit-rate"></a>
 ### Cache hit rate
 
 **KPI** &middot; Tokenomics > Consumption > Optimization > Caching > Cache measurement > Cache hit rate
 
 Cache-read tokens over all input tokens (reads, writes, and uncached): coverage, driven mostly by prompt ordering, which can look healthy while the payback stays under break-even.
+
+As seen in: [Cache Explainer](https://www.tokeneconomics.com/projects/cache-explainer/#tcMonitoring)
 
 <a id="tokenomics-consumption-access-delivery-rate-limits-quotas-concurrency-caps"></a>
 ### Concurrency caps
@@ -210,6 +214,8 @@ How many requests are in flight at once, the knob that trades per-request latenc
 **KPI** &middot; Tokenomics > Production > Model / Architecture > Context > Context window length
 
 The maximum tokens a model can process in one request, bounding prompt and memory cost.
+
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [Big-T Notation (paper)](https://www.tokeneconomics.com/projects/big-t-notation-paper/)
 
 <a id="tokenomics-production-hardware-capacity-memory-device-memory-capacity"></a>
 ### Device memory capacity
@@ -458,6 +464,8 @@ The share of input served from cache, the dominant driver for prompt-heavy API w
 
 Same people produce more. Individually nice-to-haves, in aggregate often the largest line. For a non-profit or mission-driven organization this is usually where the gain lands: the same staff deliver more of the mission, measured in the organization's own output unit, such as cases handled or grants processed. Whether freed capacity counts as realized benefit is decided at the Net part of the claim chain, not here.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-unit-economics-margin-cogs-composition"></a>
 ### COGS composition
 
@@ -471,6 +479,8 @@ How much of the cost is model calls, retrieval, storage, and human review, which
 **KPI** &middot; Tokenomics > Value > Business Outcomes > Value Categorization > Cost Avoidance
 
 Spend that does not occur. Spend that went down is visible on an invoice, spend never incurred is a counterfactual. Spans most of the range by itself.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-value-unit-economics-cost-denominators-cost-per-agent-run"></a>
 ### Cost per agent run
@@ -507,6 +517,8 @@ Spend across a full user interaction, the first denominator that reflects conver
 
 The rawest measure, useful for comparing infrastructure and nearly useless for comparing products.
 
+As seen in: [What Is AI Tokenomics?](https://www.tokeneconomics.com/what-is-ai-tokenomics/), [The Seven-Layer Tokenomics Stack (L1)](https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/)
+
 <a id="tokenomics-value-business-outcomes-outcome-kpis-cost-per-user"></a>
 ### Cost per user
 
@@ -535,12 +547,16 @@ Which side of the meter dominates, which determines whether prompt or generation
 
 AI does part of the task and the human stays in the loop. The gain shows up as throughput or hours per unit before it shows up as headcount, measured against the human alone.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-outcomes-value-categorization-labor-automation"></a>
 ### Labor Automation
 
 **KPI** &middot; Tokenomics > Value > Business Outcomes > Value Categorization > Labor Automation
 
 AI does the task end to end. Trivial to compute and hardest to defend: needs the best-of-either baseline and a cleared quality gate, and raises who owns the decision once the human is out of the loop.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-value-unit-economics-cost-drivers-model-mix"></a>
 ### Model mix
@@ -556,6 +572,8 @@ The distribution of traffic across price tiers, usually more movable than any si
 
 Something not previously possible, with no prior state to measure against. The claim is about viability rather than delta: name the alternative you chose not to build.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-case-payback-period"></a>
 ### Payback period
 
@@ -569,6 +587,8 @@ How long until savings or revenue cover the investment.
 **KPI** &middot; Tokenomics > Value > Business Outcomes > Value Categorization > Product Quality
 
 Fewer defects, less rework, better product. Quality of the work the business ships, deliberately renamed from Output Quality to keep it from being confused with the Quality Floor signal. Measurable only once the workload has a defined floor and instrumentation.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-value-business-outcomes-release-level-throughput"></a>
 ### Release-level throughput
@@ -593,12 +613,16 @@ Work paid for twice, which links quality engineering directly to unit cost.
 
 Revenue that would not exist without the AI. The number already sits in a ledger, so the argument is attribution rather than measurement.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-outcomes-value-categorization-risk-reduction"></a>
 ### Risk Reduction
 
 **KPI** &middot; Tokenomics > Value > Business Outcomes > Value Categorization > Risk Reduction
 
 Exposure, liability, or security posture materially improved. The value is a loss that did not occur, so the claim rests on an expected-loss estimate and should say so plainly.
+
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
 
 <a id="tokenomics-value-business-case-roi"></a>
 ### ROI
@@ -614,12 +638,16 @@ The return generated relative to AI investment.
 
 Faster delivery of changes. Cycle time is usually available, what a week of earlier delivery is worth usually is not. Resolves into revenue pulled forward or spend avoided. For software, release-level throughput and lead time are the observable forms of this category.
 
+As seen in: [AI Value Classification](https://www.tokeneconomics.com/projects/ai-value-classification/)
+
 <a id="tokenomics-value-business-case-tca"></a>
 ### TCA
 
 **KPI** &middot; Tokenomics > Value > Business Case > TCA
 
 The Total Cost of AI across tokens, hardware, power, licensing, and the labor to build and operate the AI platform. A value claim does not net these; see Cost boundary under Value Measurement for the boundary and the grain at which a claim and a cost compose into a return.
+
+As seen in: [Total Cost of AI (TCA)](https://www.tokeneconomics.com/insights/total-cost-of-ai-tca/)
 
 <a id="tokenomics-value-unit-economics-efficiency-ratios-tokens-per-dollar"></a>
 ### Tokens per dollar

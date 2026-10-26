@@ -1,0 +1,186 @@
+# "As seen in" crosswalk for terminology.html: which published Tokenomics
+# Foundation assets use a term, so a reader can see it applied.
+#
+# Hand-edited. scripts/pin_data.py reads this file and renders one
+# "As seen in:" line under each listed entry (page and the Markdown views).
+# It refuses unknown asset ids, unknown slugs, non-canonical asset URLs,
+# anchors on top-level assets, and em/en dashes.
+# scripts/check_seen_in.py (network) confirms every asset URL serves 200
+# with no redirect, declares itself as rel="canonical", and carries every
+# anchor used below. Run it before each WordPress paste.
+#
+# assets: one id per published asset: title + canonical URL, written exactly
+#         as the page's own <link rel="canonical"> (https, www, trailing
+#         slash, no query, no fragment). top_level: true means every use
+#         links the page itself, so anchors are refused.
+# terms:  entry slug (the #slug deep link on the page) -> list of uses.
+#         A use is an asset id, or {asset: <id>, note: <short label>,
+#         anchor: <fragment on that asset, without the #>}.
+#
+# Where the uses come from (checked against the live pages 2026-10-27):
+# - what-is: the Terminology Reference and the three stage sections of
+#   What Is AI Tokenomics. Its terms with no glossary entry yet (Energy,
+#   intelligence, value; Inference; Interactivity; Jevons paradox; Token;
+#   Tokenmaxing) are mind map gaps, not omissions here.
+# - every other asset: terms that head a section of that page or are
+#   defined there in bold. Layer notes follow the stack paper's L0 to L6.
+
+assets:
+  what-is:
+    title: What Is AI Tokenomics?
+    url: https://www.tokeneconomics.com/what-is-ai-tokenomics/
+    top_level: true
+  seven-layer-stack:
+    title: The Seven-Layer Tokenomics Stack
+    url: https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/
+  seven-layer-paper:
+    title: The Seven-Layer Tokenomics Stack (paper)
+    url: https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/
+  big-t:
+    title: Big-T Notation
+    url: https://www.tokeneconomics.com/projects/big-t-notation/
+  big-t-paper:
+    title: Big-T Notation (paper)
+    url: https://www.tokeneconomics.com/projects/big-t-notation-paper/
+  personas:
+    title: Personas and Operating Model Map
+    url: https://www.tokeneconomics.com/projects/personas-and-operating-model-map/
+  cache-explainer:
+    title: Cache Explainer
+    url: https://www.tokeneconomics.com/projects/cache-explainer/
+  value-classification:
+    title: AI Value Classification
+    url: https://www.tokeneconomics.com/projects/ai-value-classification/
+  focus-1-5:
+    title: What FOCUS 1.5 Does for AI Cost
+    url: https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/
+  tca:
+    title: Total Cost of AI (TCA)
+    url: https://www.tokeneconomics.com/insights/total-cost-of-ai-tca/
+  metlife:
+    title: Enterprise Tokenomics in Practice at MetLife
+    url: https://www.tokeneconomics.com/insights/enterprise-tokenomics-in-practice-at-metlife/
+  routing-wars:
+    title: "Tokenomics Brief #16: Routing Wars"
+    url: https://www.tokeneconomics.com/insights/podcast-16-of-tokenomics-brief-routing-wars-tokenomics-in-action/
+
+terms:
+  # Root and the three stages
+  tokenomics:
+    - what-is
+  tokenomics-production:
+    - what-is
+    - personas
+  tokenomics-consumption:
+    - what-is
+    - personas
+  tokenomics-value:
+    - what-is
+    - personas
+    - value-classification
+
+  # What Is AI Tokenomics: Terminology Reference (plus other assets using the term)
+  tokenomics-consumption-optimization-agentic:
+    - what-is
+    - big-t
+  tokenomics-production-hardware-capacity-facilities-ai-factory:
+    - what-is
+  tokenomics-production-model-architecture-context-context-window-length:
+    - what-is
+    - big-t-paper
+  tokenomics-value-unit-economics-cost-denominators-cost-per-token:
+    - what-is
+    - {asset: seven-layer-stack, note: L1}
+  tokenomics-production-serving-kv-cache:
+    - what-is
+    - {asset: cache-explainer, anchor: tcTheOneThing}
+  tokenomics-consumption-optimization-routing:
+    - what-is
+    - {asset: seven-layer-stack, note: L5}
+    - {asset: cache-explainer, anchor: tcModelSwitching}
+    - routing-wars
+  tokenomics-production-training-quantization:
+    - what-is
+    - {asset: seven-layer-stack, note: L4}
+  tokenomics-production-model-architecture-reasoning-and-test-time-compute-reasoning-tokens:
+    - what-is
+    - big-t-paper
+    - focus-1-5
+
+  # Cache Explainer
+  tokenomics-consumption-optimization-caching-cache-measurement-cache-hit-rate:
+    - {asset: cache-explainer, anchor: tcMonitoring}
+  tokenomics-consumption-optimization-caching-cache-measurement-cache-cost-efficiency:
+    - cache-explainer
+  tokenomics-production-serving-kv-cache-prefix-caching:
+    - cache-explainer
+
+  # Seven-Layer Tokenomics Stack paper
+  tokenomics-production-hardware-capacity-power-cooling:
+    - {asset: seven-layer-paper, note: L1}
+  tokenomics-production-serving-inference-engines:
+    - {asset: seven-layer-paper, note: L3}
+  tokenomics-consumption-optimization-model-selection:
+    - {asset: seven-layer-paper, note: L4}
+  tokenomics-consumption-optimization-routing-proxy:
+    - {asset: seven-layer-paper, note: L5}
+  tokenomics-consumption-optimization-routing-router:
+    - {asset: seven-layer-paper, note: L5}
+  tokenomics-consumption-guardrails:
+    - {asset: seven-layer-paper, note: L5}
+
+  # AI Value Classification
+  tokenomics-value-business-outcomes-value-categorization:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-capacity-gain:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-cost-avoidance:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-employee-engagement:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-labor-augmentation:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-labor-automation:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-new-capability:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-product-quality:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-revenue-enablement:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-risk-reduction:
+    - value-classification
+  tokenomics-value-business-outcomes-value-categorization-speed-to-market:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-baseline:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-quality-floor:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-maturity-staging:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-cost-boundary:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-cost-boundary-attribution-grain:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-claim-chain:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-claim-chain-observe:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-claim-chain-net-redeployment:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-claim-chain-net-harm-from-misses:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-claim-chain-convert:
+    - value-classification
+  tokenomics-value-business-outcomes-value-measurement-claim-chain-book:
+    - value-classification
+
+  # FOCUS 1.5, Total Cost of AI, Insights
+  tokenomics-consumption-observability-standards-open-specifications-focus:
+    - focus-1-5
+  tokenomics-value-business-case-tca:
+    - tca
+  tokenomics-value-unit-economics:
+    - metlife
+  tokenomics-value-business-case-build-vs-buy:
+    - routing-wars

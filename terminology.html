@@ -39,7 +39,14 @@
   DRAFT: this page is a Working Group draft for internal review; the visible
         label carries the pinned mind map version. Reviewer notes live in this
         comment block only.
-  VERSION: 0.3.0 WG draft, 2026-10-13 (static entries; was 0.2.0 JSON blob). Owner: Definitions WG.
+  EMBED: the TF WordPress renders this block inside a same-origin srcdoc
+        iframe (te-html-embed). The script detects that, reads and writes the
+        parent page's hash, and scrolls the parent page, so #kpi and #<slug>
+        links work and are shareable from the page's real URL.
+  SEEN IN: "As seen in" lines come from data/seen_in.yaml (hand-edited map of
+        published Tokenomics Foundation assets that use a term).
+  VERSION: 0.4.0 WG draft, 2026-10-26 (embed-aware links, A-Z filter, start-here
+        definition card, "As seen in"; 0.3.0 static entries). Owner: Definitions WG.
 -->
 <div id="te-terminology" data-brand="tf">
 <style>
@@ -90,6 +97,20 @@
   #te-terminology .tfg-links { margin: 6px 0 0; }
   #te-terminology .tfg-links a { font: 500 12.5px "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-brand2); text-decoration: none; margin-right: 14px; }
   #te-terminology .tfg-links a:hover { text-decoration: underline; }
+  #te-terminology .tfg-seen { margin: 6px 0 0; font-size: 13px; color: var(--tfg-subtle); }
+  #te-terminology .tfg-seen span { font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; margin-right: 4px; }
+  #te-terminology .tfg-seen a { color: var(--tfg-brand2); text-decoration: none; }
+  #te-terminology .tfg-seen a:hover { text-decoration: underline; }
+  #te-terminology .tfg-defcard { background: var(--tfg-card); border: 1px solid var(--tfg-border); border-left: 3px solid var(--tfg-brand); border-radius: 10px; padding: 16px 20px; margin: 0 0 26px; max-width: 760px; }
+  #te-terminology .tfg-defcard .tfg-eyebrow { margin: 0 0 6px; }
+  #te-terminology .tfg-defcard-q { font: 600 18px/1.35 "Inter", sans-serif; margin: 0 0 6px; }
+  #te-terminology .tfg-defcard-text { color: var(--tfg-muted); font-size: 15px; margin: 0 0 10px; }
+  #te-terminology .tfg-defcard-links { margin: 0; font-size: 13.5px; }
+  #te-terminology .tfg-defcard-links a { color: var(--tfg-brand2); text-decoration: none; margin-right: 18px; }
+  #te-terminology .tfg-defcard-links a:hover { text-decoration: underline; }
+  #te-terminology .tfg-alpha a.on { color: #fff; background: var(--tfg-brand); border-color: var(--tfg-brand); }
+  #te-terminology .tfg-alpha .tfg-all { display: none; }
+  #te-terminology.tfg-js .tfg-alpha .tfg-all { display: inline-block; }
   #te-terminology .tfg-foot { margin: 34px 0 0; color: var(--tfg-subtle); font-size: 12.5px; border-top: 1px solid var(--tfg-border); padding-top: 16px; }
   #te-terminology .tfg-foot a { color: var(--tfg-brand2); }
   /* Static entries: the page is the content. JS only filters and switches views. */
@@ -110,7 +131,13 @@
 <div class="tfg-wrap">
   <p class="tfg-eyebrow">Tokenomics Foundation &middot; Definitions Working Group</p>
   <h1 class="tfg-h1" id="tfg-title">Terminology<span class="tfg-draftpill" id="tfg-draftpill"><!--tfg:pill-->Working Group draft &middot; mind map v0.0.3<!--/tfg:pill--></span></h1>
-  <p class="tfg-lede">Every term and metric from the Tokenomics mind map, flattened for reading and review: <!--tfg:stats-->827 terms, 94 of them KPIs<!--/tfg:stats-->. Data is pinned to a named version of the map; the canonical interactive view lives in <a id="tfg-maplink" href="https://www.tokeneconomics.com/ai-tokenomics-mind-map/">the mind map viewer</a>.</p>
+  <p class="tfg-lede">Every term and metric from the Tokenomics mind map, flattened for reading and review. The canonical interactive view lives in <a id="tfg-maplink" href="https://www.tokeneconomics.com/projects/ai-tokenomics-mind-map/">the mind map viewer</a>.</p>
+  <aside class="tfg-defcard" aria-label="Definition of AI Tokenomics">
+    <p class="tfg-eyebrow">Start here</p>
+    <p class="tfg-defcard-q">What is AI Tokenomics?</p>
+    <p class="tfg-defcard-text"><!--tfg:definition-->AI Tokenomics (i.e., &quot;AI Economics&quot;) is the discipline of converting energy and capital into AI capabilities and efficiently consuming that intelligence across the organization, to realize measurable business value. (Draft v0.5.2, September 2026)<!--/tfg:definition--></p>
+    <p class="tfg-defcard-links"><a class="tfg-deflink" href="#tokenomics">Glossary entry</a><a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">Read: What Is AI Tokenomics?</a></p>
+  </aside>
   <div class="tfg-bar">
     <span class="tfg-toggle">
       <a id="tfg-btn-gloss" class="tfg-togbtn on" href="#/">Glossary</a>
@@ -121,31 +148,32 @@
   </div>
 <!--tfg:entries-->
   <nav class="tfg-alpha" id="tfg-alpha" aria-label="Alphabet">
-    <a href="#tfg-letter-#">#</a>
-    <a href="#tfg-letter-A">A</a>
-    <a href="#tfg-letter-B">B</a>
-    <a href="#tfg-letter-C">C</a>
-    <a href="#tfg-letter-D">D</a>
-    <a href="#tfg-letter-E">E</a>
-    <a href="#tfg-letter-F">F</a>
-    <a href="#tfg-letter-G">G</a>
-    <a href="#tfg-letter-H">H</a>
-    <a href="#tfg-letter-I">I</a>
-    <a href="#tfg-letter-J">J</a>
-    <a href="#tfg-letter-K">K</a>
-    <a href="#tfg-letter-L">L</a>
-    <a href="#tfg-letter-M">M</a>
-    <a href="#tfg-letter-N">N</a>
-    <a href="#tfg-letter-O">O</a>
-    <a href="#tfg-letter-P">P</a>
-    <a href="#tfg-letter-Q">Q</a>
-    <a href="#tfg-letter-R">R</a>
-    <a href="#tfg-letter-S">S</a>
-    <a href="#tfg-letter-T">T</a>
-    <a href="#tfg-letter-U">U</a>
-    <a href="#tfg-letter-V">V</a>
-    <a href="#tfg-letter-W">W</a>
-    <a href="#tfg-letter-Z">Z</a>
+    <a href="#/" class="tfg-all on" data-letter="">All</a>
+    <a href="#tfg-letter-#" data-letter="#">#</a>
+    <a href="#tfg-letter-A" data-letter="A">A</a>
+    <a href="#tfg-letter-B" data-letter="B">B</a>
+    <a href="#tfg-letter-C" data-letter="C">C</a>
+    <a href="#tfg-letter-D" data-letter="D">D</a>
+    <a href="#tfg-letter-E" data-letter="E">E</a>
+    <a href="#tfg-letter-F" data-letter="F">F</a>
+    <a href="#tfg-letter-G" data-letter="G">G</a>
+    <a href="#tfg-letter-H" data-letter="H">H</a>
+    <a href="#tfg-letter-I" data-letter="I">I</a>
+    <a href="#tfg-letter-J" data-letter="J">J</a>
+    <a href="#tfg-letter-K" data-letter="K">K</a>
+    <a href="#tfg-letter-L" data-letter="L">L</a>
+    <a href="#tfg-letter-M" data-letter="M">M</a>
+    <a href="#tfg-letter-N" data-letter="N">N</a>
+    <a href="#tfg-letter-O" data-letter="O">O</a>
+    <a href="#tfg-letter-P" data-letter="P">P</a>
+    <a href="#tfg-letter-Q" data-letter="Q">Q</a>
+    <a href="#tfg-letter-R" data-letter="R">R</a>
+    <a href="#tfg-letter-S" data-letter="S">S</a>
+    <a href="#tfg-letter-T" data-letter="T">T</a>
+    <a href="#tfg-letter-U" data-letter="U">U</a>
+    <a href="#tfg-letter-V" data-letter="V">V</a>
+    <a href="#tfg-letter-W" data-letter="W">W</a>
+    <a href="#tfg-letter-Z" data-letter="Z">Z</a>
   </nav>
   <div class="tfg-list" id="tfg-body">
     <h2 class="tfg-letter" id="tfg-letter-#" data-letter="#">#</h2>
@@ -260,6 +288,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-agentic">Agentic</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Agentic</p>
       <p class="tfg-def">Multi-step, tool-using workflows that can multiply token consumption.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/big-t-notation/">Big-T Notation</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-ai-memory-knowledge-injection-patterns-agentic-rag" data-type="Concept" data-letter="A">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-ai-memory-knowledge-injection-patterns-agentic-rag">Agentic RAG</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -275,6 +304,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-hardware-capacity-facilities-ai-factory">AI factory</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Hardware <b>&rsaquo;</b> Capacity <b>&rsaquo;</b> Facilities <b>&rsaquo;</b> AI factory</p>
       <p class="tfg-def">A facility designed end to end to produce AI rather than house servers: power, cooling, accelerators, and networking engineered as one system whose output is intelligence.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-ai-memory" data-type="Concept" data-letter="A">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-ai-memory">AI memory</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -366,6 +396,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-cost-boundary-attribution-grain">Attribution grain</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Cost boundary <b>&rsaquo;</b> Attribution grain</p>
       <p class="tfg-def">For a claim and a cost to compose into a return, TCA has to land on the same workload boundary as the outcome. The value side defines the grain; the requirement is stated here and the solution is being built separately.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-model-architecture-modality-audio-speech" data-type="Concept" data-letter="A">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-modality-audio-speech">Audio / speech</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -417,6 +448,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-baseline">Baseline</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Baseline</p>
       <p class="tfg-def">The comparison a value claim rests on, ideally the best available alternative rather than a stale before-AI state. Baselines go stale quickly and created processes may have none.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-workloads-use-cases-batch-offline-jobs" data-type="Concept" data-letter="B">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-workloads-use-cases-batch-offline-jobs">Batch / offline jobs</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -518,6 +550,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-claim-chain-book">Book</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Claim chain <b>&rsaquo;</b> Book</p>
       <p class="tfg-def">Only a dollar-denominated result can reach a destination; a claim that stops at Net or converts into a non-dollar unit is reported and has no destination. Evidence marks say what kind of argument a claim requires: a ledger line, a counterfactual, an expected loss, or attribution.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-value-measurement-bounded-proof-of-value-project" data-type="Concept" data-letter="B">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-bounded-proof-of-value-project">Bounded proof-of-value project</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -544,6 +577,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-case-build-vs-buy">Build vs buy</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Case <b>&rsaquo;</b> Build vs buy</p>
       <p class="tfg-def">Whether to self-host or use a managed provider.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/podcast-16-of-tokenomics-brief-routing-wars-tokenomics-in-action/">Tokenomics Brief #16: Routing Wars</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-workloads-use-cases-workload-characteristics-burstiness" data-type="Concept" data-letter="B">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-workloads-use-cases-workload-characteristics-burstiness">Burstiness</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -585,11 +619,13 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-caching-cache-measurement-cache-cost-efficiency">Cache cost efficiency</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Caching <b>&rsaquo;</b> Cache measurement <b>&rsaquo;</b> Cache cost efficiency</p>
       <p class="tfg-def">The fraction of prompt spend caching actually avoided: one minus actual prompt cost over the uncached-equivalent cost, the dollar-shaped readout of the ratios above.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/cache-explainer/">Cache Explainer</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-caching-cache-measurement-cache-hit-rate" data-type="KPI" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-caching-cache-measurement-cache-hit-rate">Cache hit rate</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Caching <b>&rsaquo;</b> Cache measurement <b>&rsaquo;</b> Cache hit rate</p>
       <p class="tfg-def">Cache-read tokens over all input tokens (reads, writes, and uncached): coverage, driven mostly by prompt ordering, which can look healthy while the payback stays under break-even.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/cache-explainer/#tcMonitoring">Cache Explainer</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-unit-economics-cost-drivers-cache-hit-rate" data-type="KPI" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics-cost-drivers-cache-hit-rate">Cache hit rate</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -719,6 +755,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-capacity-gain">Capacity Gain</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Capacity Gain</p>
       <p class="tfg-def">Same people produce more. Individually nice-to-haves, in aggregate often the largest line. For a non-profit or mission-driven organization this is usually where the gain lands: the same staff deliver more of the mission, measured in the organization&#x27;s own output unit, such as cases handled or grants processed. Whether freed capacity counts as realized benefit is decided at the Net part of the claim chain, not here.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-purchase-options-price-axes-capacity-pricing" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-purchase-options-price-axes-capacity-pricing">Capacity pricing</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -794,6 +831,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-claim-chain">Claim chain</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Claim chain</p>
       <p class="tfg-def">The how-to workflow, in four parts rather than layers, since layer is reserved for the technical stack. Observe gathers the inputs, all in one unit. Net turns them into one number in that unit. Convert carries the net number into another unit and can repeat. Book names where a dollar-denominated result lands. Many claims stop after Net, and a claim that stops there is complete.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-access-delivery-client-side-resilience" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-access-delivery-client-side-resilience">Client-side resilience</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -939,6 +977,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption">Consumption</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption</p>
       <p class="tfg-def">Owns delivering AI services: how much is consumed, where the waste lives, and how to serve efficiently without degrading outcomes.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/personas-and-operating-model-map/">Personas and Operating Model Map</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-evaluation-contamination" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-evaluation-contamination">Contamination</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -984,6 +1023,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-context-context-window-length">Context window length</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Model / Architecture <b>&rsaquo;</b> Context <b>&rsaquo;</b> Context window length</p>
       <p class="tfg-def">The maximum tokens a model can process in one request, bounding prompt and memory cost.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/big-t-notation-paper/">Big-T Notation (paper)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-prompt-context-engineering-context-window-management" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-prompt-context-engineering-context-window-management">Context window management</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -1009,11 +1049,13 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-claim-chain-convert">Convert</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Claim chain <b>&rsaquo;</b> Convert</p>
       <p class="tfg-def">The optional, repeatable hop from a net observation into hours, headcount, or money. Conversion operates on the net and never on the gross; each hop carries its own confidence and confidence compounds downward; the claim names its hop count, and a claim beyond the hop threshold the organization sets is reported, not booked. Defensibility lives here, not at the destination.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-hardware-capacity-power-cooling" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-hardware-capacity-power-cooling">Cooling</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Hardware <b>&rsaquo;</b> Capacity <b>&rsaquo;</b> Power <b>&rsaquo;</b> Cooling</p>
       <p class="tfg-def">Heat removal systems required to keep dense accelerators running.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/">The Seven-Layer Tokenomics Stack (paper) (L1)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-agentic-sub-agents-orchestration-coordination-overhead" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-agentic-sub-agents-orchestration-coordination-overhead">Coordination overhead</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -1029,11 +1071,13 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-cost-avoidance">Cost Avoidance</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Cost Avoidance</p>
       <p class="tfg-def">Spend that does not occur. Spend that went down is visible on an invoice, spend never incurred is a counterfactual. Spans most of the range by itself.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-value-measurement-cost-boundary" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-cost-boundary">Cost boundary</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Cost boundary</p>
       <p class="tfg-def">A value claim nets the costs the AI creates inside the workload: review, triage, rework, supervision, escalation. It does not net the costs the AI consumes, which are TCA under the Business Case and compose later. The test is the baseline&#x27;s own unit: if the baseline was 45 minutes of human review, triage time is human review time and nets before conversion; the GPU bill is not, so it belongs to TCA.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-unit-economics-cost-denominators" data-type="Concept" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics-cost-denominators">Cost denominators</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -1089,6 +1133,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics-cost-denominators-cost-per-token">Cost per token</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Unit Economics <b>&rsaquo;</b> Cost denominators <b>&rsaquo;</b> Cost per token</p>
       <p class="tfg-def">The rawest measure, useful for comparing infrastructure and nearly useless for comparing products.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/">The Seven-Layer Tokenomics Stack (L1)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-outcome-kpis-cost-per-user" data-type="KPI" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-outcome-kpis-cost-per-user">Cost per user</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -1434,6 +1479,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-employee-engagement">Employee Engagement</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Employee Engagement</p>
       <p class="tfg-def">Candidate tenth category, renamed from Job Satisfaction to name the actual I-O psychology construct. An AI program changes engagement along three facets, of which the claim carries only the behavioral top line: retention rates, productivity, and counterproductive work behaviors such as withdrawal or sabotage, measured with engagement surveys and incident reports. No forced conversion: the defensible move is to report it, not book it.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-serving-performance-end-to-end-latency" data-type="KPI" data-letter="E">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-performance-end-to-end-latency">End-to-end latency</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -1575,6 +1621,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-standards-open-specifications-focus">FOCUS</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Observability <b>&rsaquo;</b> Standards / Open Specifications <b>&rsaquo;</b> FOCUS</p>
       <p class="tfg-def">The open specification for normalizing billing and usage data across providers, which makes cross-vendor comparison possible.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/">What FOCUS 1.5 Does for AI Cost</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-quantization-precision-formats-fp8" data-type="Concept" data-letter="F">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-quantization-precision-formats-fp8">FP8</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -1731,6 +1778,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-guardrails">Guardrails</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Guardrails</p>
       <p class="tfg-def">Controls that keep output safe and correct, some of which cost extra tokens. Consumption owns enforcement and the measurement machinery; what counts as acceptable is the Quality Floor, owned by Value.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/">The Seven-Layer Tokenomics Stack (paper) (L5)</a></p>
     </article>
     <h2 class="tfg-letter" id="tfg-letter-H" data-letter="H">H</h2>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-guardrails-hallucination-control" data-type="Concept" data-letter="H">
@@ -1752,6 +1800,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-claim-chain-net-harm-from-misses">Harm from misses</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Claim chain <b>&rsaquo;</b> Net <b>&rsaquo;</b> Harm from misses</p>
       <p class="tfg-def">The Quality Floor makes bad output not count; it does not make bad output cost nothing. An incorrect resolution or a compliance miss is net negative, not merely zero, and the damage is subtracted here in the baseline&#x27;s unit. Most claims carry zero on this line; risk-bearing workloads do not.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-agentic-waste-attribution-harness-overhead" data-type="Concept" data-letter="H">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-agentic-waste-attribution-harness-overhead">Harness overhead</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -1885,6 +1934,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-inference-engines">Inference Engines</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Serving <b>&rsaquo;</b> Inference Engines</p>
       <p class="tfg-def">Software that runs models to serve tokens.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/">The Seven-Layer Tokenomics Stack (paper) (L3)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-serving-inference-optimization" data-type="Concept" data-letter="I">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-inference-optimization">Inference Optimization</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2002,6 +2052,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-kv-cache">KV Cache</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Serving <b>&rsaquo;</b> KV Cache</p>
       <p class="tfg-def">Stored attention keys and values that let the model skip recomputing past tokens, the dominant inference memory cost.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/cache-explainer/#tcTheOneThing">Cache Explainer</a></p>
       <p class="tfg-links"><a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">arxiv.org</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-quantization-what-gets-quantized-kv-cache-quantization" data-type="Concept" data-letter="K">
@@ -2019,11 +2070,13 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-labor-augmentation">Labor Augmentation</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Labor Augmentation</p>
       <p class="tfg-def">AI does part of the task and the human stays in the loop. The gain shows up as throughput or hours per unit before it shows up as headcount, measured against the human alone.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-value-categorization-labor-automation" data-type="KPI" data-letter="L">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-labor-automation">Labor Automation</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Labor Automation</p>
       <p class="tfg-def">AI does the task end to end. Trivial to compute and hardest to defend: needs the best-of-either baseline and a cleared quality gate, and raises who owns the decision once the human is out of the loop.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-tokenization-efficiency-language-disparity-non-english-cost-premium" data-type="Concept" data-letter="L">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-tokenization-efficiency-language-disparity-non-english-cost-premium">Language disparity (non-English cost premium)</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2192,6 +2245,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-maturity-staging">Maturity staging</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Maturity staging</p>
       <p class="tfg-def">What a claim looks like at each stage of running the chain. Crawl: a net delta in native units with a stated baseline and floor, stopping at Net. Walk: adds the conversion chain and a named destination, running through Book. Run: composes the claim against TCA for a return, which needs cost at the same attribution grain.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-agentic-tool-and-protocol-layer-mcp-model-context-protocol" data-type="Concept" data-letter="M">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-agentic-tool-and-protocol-layer-mcp-model-context-protocol">MCP (Model Context Protocol)</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2333,6 +2387,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-model-selection">Model Selection</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Model Selection</p>
       <p class="tfg-def">Choosing the right model for each task to balance quality and cost, the portfolio decision made at design time; Routing applies the same criteria per request at run time.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/">The Seven-Layer Tokenomics Stack (paper) (L4)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-agentic-sub-agents-orchestration-model-tiering" data-type="Concept" data-letter="M">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-agentic-sub-agents-orchestration-model-tiering">Model tiering</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2471,6 +2526,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-new-capability">New Capability</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> New Capability</p>
       <p class="tfg-def">Something not previously possible, with no prior state to measure against. The claim is about viability rather than delta: name the alternative you chose not to build.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-model-architecture-heads-and-objectives-next-token-prediction" data-type="Concept" data-letter="N">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-heads-and-objectives-next-token-prediction">Next-token prediction</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2512,6 +2568,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-claim-chain-observe">Observe</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Claim chain <b>&rsaquo;</b> Observe</p>
       <p class="tfg-def">The inputs, each denominated in the baseline&#x27;s unit: scope, baseline, observed state, Quality Floor, cost created, and provenance. Cost created is the review, triage, rework, supervision, and escalation the AI adds inside the workload, expressed in the baseline&#x27;s unit.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-workloads-use-cases-vision-workloads-ocr-document-parsing" data-type="Concept" data-letter="O">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-workloads-use-cases-vision-workloads-ocr-document-parsing">OCR / document parsing</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2805,6 +2862,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-kv-cache-prefix-caching">Prefix caching</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Serving <b>&rsaquo;</b> KV Cache <b>&rsaquo;</b> Prefix caching</p>
       <p class="tfg-def">Reusing the cached computation of shared prompt prefixes across requests.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/cache-explainer/">Cache Explainer</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-caching-provider-side-prompt-caching-prefix-stability" data-type="Concept" data-letter="P">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-caching-provider-side-prompt-caching-prefix-stability">Prefix stability</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2860,6 +2918,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-product-quality">Product Quality</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Product Quality</p>
       <p class="tfg-def">Fewer defects, less rework, better product. Quality of the work the business ships, deliberately renamed from Output Quality to keep it from being confused with the Quality Floor signal. Measurable only once the workload has a defined floor and instrumentation.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-value-measurement-product-versus-internal-posture" data-type="Concept" data-letter="P">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-product-versus-internal-posture">Product versus internal posture</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2870,6 +2929,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production">Production</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production</p>
       <p class="tfg-def">The supply side of AI. Energy, capital resources, and the economics of building and running AI in production. How capacity is planned, costed, and brought online.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/personas-and-operating-model-map/">Personas and Operating Model Map</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-guardrails-production-evals" data-type="Concept" data-letter="P">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-guardrails-production-evals">Production evals</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2946,6 +3006,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-routing-proxy">Proxy</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Routing <b>&rsaquo;</b> Proxy</p>
       <p class="tfg-def">A transparent pass-through on the request path: it forwards every call unchanged, collects metadata, and enforces network-level concerns such as rate limits and retries. It makes no model decision; the caller&#x27;s chosen model is the model that answers.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/">The Seven-Layer Tokenomics Stack (paper) (L5)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-quantization-method-ptq-post-training-quantization" data-type="Concept" data-letter="P">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-quantization-method-ptq-post-training-quantization">PTQ (Post-Training Quantization)</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2992,6 +3053,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-quality-floor">Quality Floor</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Quality Floor</p>
       <p class="tfg-def">The pass bar for acceptable output on a specific workload: quality is the gate, not a multiplier. Value only counts when output clears the floor, cheap output that misses it is waste, and full utilization of a model that misses it is waste rather than efficiency.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-quantization-quality-impact" data-type="Concept" data-letter="Q">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-quantization-quality-impact">Quality impact</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3002,6 +3064,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-quantization">Quantization</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Training <b>&rsaquo;</b> Quantization</p>
       <p class="tfg-def">Reducing the numeric precision of weights and activations to shrink cost.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/">The Seven-Layer Tokenomics Stack (L4)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-serving-inference-optimization-quantized-inference" data-type="Concept" data-letter="Q">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-inference-optimization-quantized-inference">Quantized inference</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3104,6 +3167,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-reasoning-and-test-time-compute-reasoning-tokens">Reasoning tokens</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Model / Architecture <b>&rsaquo;</b> Reasoning and test-time compute <b>&rsaquo;</b> Reasoning tokens</p>
       <p class="tfg-def">Intermediate tokens a reasoning model produces before its answer, usually billed even when not shown to the user.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/big-t-notation-paper/">Big-T Notation (paper)</a>, <a href="https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/">What FOCUS 1.5 Does for AI Cost</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-ai-memory-retrieval-mechanics-result-fusion-rank-based-fusion-reciprocal-rank-fusion-rrf" data-type="Concept" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-ai-memory-retrieval-mechanics-result-fusion-rank-based-fusion-reciprocal-rank-fusion-rrf">Reciprocal Rank Fusion (RRF)</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3125,6 +3189,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-claim-chain-net-redeployment">Redeployment</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Claim chain <b>&rsaquo;</b> Net <b>&rsaquo;</b> Redeployment</p>
       <p class="tfg-def">Freed capacity that was not redeployed nets to zero realized benefit. It is tracked as an FTE estimate, not claimed, until the capacity is spent on work that produces an outcome. This applies to every labor category, not only capacity gain.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-agentic-token-amplification-reflection-loops" data-type="Concept" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-agentic-token-amplification-reflection-loops">Reflection loops</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3272,6 +3337,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-revenue-enablement">Revenue Enablement</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Revenue Enablement</p>
       <p class="tfg-def">Revenue that would not exist without the AI. The number already sits in a ledger, so the argument is attribution rather than measurement.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-post-training-alignment-reward-models" data-type="Concept" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-post-training-alignment-reward-models">Reward models</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3287,6 +3353,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-risk-reduction">Risk Reduction</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Risk Reduction</p>
       <p class="tfg-def">Exposure, liability, or security posture materially improved. The value is a loss that did not occur, so the claim rests on an expected-loss estimate and should say so plainly.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-post-training-alignment-rlaif" data-type="Concept" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-post-training-alignment-rlaif">RLAIF</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3332,6 +3399,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-routing-router">Router</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Routing <b>&rsaquo;</b> Router</p>
       <p class="tfg-def">The decision layer: picks which model or serving path handles each request from request properties or rules, such as query complexity, cache continuity, or right-sizing to capability tiers. It puts traffic on the rails rather than holding it.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/">The Seven-Layer Tokenomics Stack (paper) (L5)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-model-architecture-family-mixture-of-experts-moe-router-gating" data-type="Concept" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-family-mixture-of-experts-moe-router-gating">Router / gating</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3347,6 +3415,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-routing">Routing</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Optimization <b>&rsaquo;</b> Routing</p>
       <p class="tfg-def">Directing each request to the model or serving path that meets the task&#x27;s quality bar at the lowest cost, the decision layer over a mixed portfolio of hosted and open-weight models. A router answers the cost question against a quality bar set elsewhere; it does not define the bar.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/">The Seven-Layer Tokenomics Stack (L5)</a>, <a href="https://www.tokeneconomics.com/projects/cache-explainer/#tcModelSwitching">Cache Explainer</a>, <a href="https://www.tokeneconomics.com/insights/podcast-16-of-tokenomics-brief-routing-wars-tokenomics-in-action/">Tokenomics Brief #16: Routing Wars</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-routing-routing-and-caching-interaction" data-type="Concept" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-routing-routing-and-caching-interaction">Routing and caching interaction</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3620,6 +3689,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization-speed-to-market">Speed to Market</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization <b>&rsaquo;</b> Speed to Market</p>
       <p class="tfg-def">Faster delivery of changes. Cycle time is usually available, what a week of earlier delivery is worth usually is not. Resolves into revenue pulled forward or spend avoided. For software, release-level throughput and lead time are the observable forms of this category.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-demand-spend-predictability" data-type="Concept" data-letter="S">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-demand-spend-predictability">Spend predictability</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3807,6 +3877,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-case-tca">TCA</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Case <b>&rsaquo;</b> TCA</p>
       <p class="tfg-def">The Total Cost of AI across tokens, hardware, power, licensing, and the labor to build and operate the AI platform. A value claim does not net these; see Cost boundary under Value Measurement for the boundary and the grain at which a claim and a cost compose into a return.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/total-cost-of-ai-tca/">Total Cost of AI (TCA)</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-observability-telemetry-sources" data-type="Concept" data-letter="T">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-telemetry-sources">Telemetry sources</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3932,6 +4003,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics">Tokenomics</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics</p>
       <p class="tfg-def">AI Tokenomics (i.e., &quot;AI Economics&quot;) is the discipline of converting energy and capital into AI capabilities and efficiently consuming that intelligence across the organization, to realize measurable business value. (Draft v0.5.2, September 2026)</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-unit-economics-efficiency-ratios-tokens-per-dollar" data-type="KPI" data-letter="T">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics-efficiency-ratios-tokens-per-dollar">Tokens per dollar</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -4083,6 +4155,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics">Unit Economics</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Unit Economics</p>
       <p class="tfg-def">The per-unit costs and efficiency ratios behind token spend.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/enterprise-tokenomics-in-practice-at-metlife/">Enterprise Tokenomics in Practice at MetLife</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-value-measurement-unit-of-measure" data-type="KPI" data-letter="U">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-unit-of-measure">Unit of measure</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -4124,6 +4197,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value">Value</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value</p>
       <p class="tfg-def">Owns the last part of Tokenomics, measuring the business value AI produces so investment is judged on outcomes rather than cost alone. Cost and utilization arrive from Production and Consumption as supporting scaffolding, not as the claim itself.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/what-is-ai-tokenomics/">What Is AI Tokenomics?</a>, <a href="https://www.tokeneconomics.com/projects/personas-and-operating-model-map/">Personas and Operating Model Map</a>, <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-case-value-case-gate" data-type="Concept" data-letter="V">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-case-value-case-gate">Value case gate</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -4134,6 +4208,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-categorization">Value Categorization</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Categorization</p>
       <p class="tfg-def">What the AI produces, framed for conversation rather than fixed. The fusion draft groups the ten categories by how the number is produced: direct dollar wins, labor categories estimated in hours or FTE, and reported outcomes. The groups differ in method, not worth, and no category outranks another.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-business-outcomes-value-measurement-value-claim-components" data-type="Concept" data-letter="V">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-value-claim-components">Value claim components</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -4343,7 +4418,7 @@
   </div>
 <!--/tfg:entries-->
   <p class="tfg-foot">Published by the Tokenomics Foundation as an open, vendor-neutral resource. CC BY 4.0.<br />
-  Term of the week? Every entry has its own link: <code>#&lt;slug&gt;</code> in the Glossary, <code>#kpi/&lt;slug&gt;</code> for a KPI.</p>
+  Term of the week? Click any term name; the address bar then holds its share link.</p>
 </div>
 <script>
 (function () {
@@ -4373,45 +4448,72 @@
     });
   }
 
+  var alphaLinks = ROOT.querySelectorAll("#tfg-alpha a");
+
+  /* Where the address lives. The TF WordPress embed renders this block in a
+     same-origin srcdoc iframe (location is about:srcdoc, <base target=_top>),
+     so a plain href="#kpi" only changes the PARENT URL and never reaches this
+     script. In that frame we read and write the parent's hash instead, and
+     every in-app click is handled here (preventDefault + stopPropagation, so
+     the embed's own anchor-scroll handler stays out of the way). */
+  var HOST = window;
+  try {
+    if (window.parent !== window && location.protocol === "about:" && window.parent.location.href) HOST = window.parent;
+  } catch (e) { HOST = window; }
+
   /* URL model: WordPress has no rewrite rules, so every link is a hash.
        #/              glossary
+       #letter/<L>     glossary filtered to one letter (# is %23)
        #<slug>         glossary focused on one entry (entry id minus the tfg- prefix)
        #kpi            KPI cards
        #kpi/<slug>     one KPI focused
-     A host that serves this file at /terminology[/slug] or /kpi[/slug] is
-     honoured on load by reading the mode/slug off the path (only while the
-     URL carries no hash yet), but links are never emitted as paths. */
-  function parseHash() {
-    var raw = (location.hash || "").replace(/^#/, "");
+     #tfg-letter-<L> (what the static A-Z nav emits with JavaScript off) is
+     read as #letter/<L>. A host that serves this file at /terminology[/slug]
+     or /kpi[/slug] is honoured on load by reading the mode/slug off the path
+     (only while the URL carries no hash yet), but links are never emitted as
+     paths. */
+  function parse(raw) {
+    raw = (raw || "").replace(/^#/, "");
     try { raw = decodeURIComponent(raw); } catch (e) { /* keep raw */ }
-    if (raw.indexOf("tfg-letter-") === 0) return null;  /* A-Z nav: browser anchor scroll, not a view change */
-    if (raw === "" || raw === "/") return { mode: "gloss", term: "" };
-    var m = raw.match(/^kpi\/(.+)$/);
-    if (m) return { mode: "kpi", term: m[1] };
-    if (raw === "kpi") return { mode: "kpi", term: "" };
-    return { mode: "gloss", term: raw };
+    var m;
+    if (raw === "" || raw === "/") return { mode: "gloss", term: "", letter: "" };
+    if ((m = raw.match(/^(?:letter\/|tfg-letter-)(.)$/))) return { mode: "gloss", term: "", letter: m[1].toUpperCase() };
+    if ((m = raw.match(/^kpi\/(.+)$/))) return { mode: "kpi", term: m[1], letter: "" };
+    if (raw === "kpi") return { mode: "kpi", term: "", letter: "" };
+    return { mode: "gloss", term: raw, letter: "" };
   }
-  function hrefFor(md, term) {
-    return md === "kpi" ? "#kpi" + (term ? "/" + encodeURIComponent(term) : "")
-      : term ? "#" + encodeURIComponent(term) : "#/";
+  function hrefFor(md, term, letter) {
+    if (md === "kpi") return "#kpi" + (term ? "/" + encodeURIComponent(term) : "");
+    if (term) return "#" + encodeURIComponent(term);
+    return letter ? "#letter/" + encodeURIComponent(letter) : "#/";
   }
+  function writeHash(h) {
+    if ((HOST.location.hash || "#/") === h) return;
+    try { HOST.history.pushState(null, "", h); }
+    catch (e) { HOST.location.hash = h; }
+  }
+
   var pathname = location.pathname.replace(/\/+$/, "");
-  var pm = pathname.match(/(?:^|\/)(terminology|kpi)(?:\/([^/?]+))?$/);
-  var h0 = (location.hash || "") === "" && pm
-    ? { mode: pm[1] === "kpi" ? "kpi" : "gloss", term: pm[2] ? decodeURIComponent(pm[2]) : "" }
-    : parseHash();
-  if (!h0) h0 = { mode: "gloss", term: "" };
-  var mode = h0.mode, wantTerm = h0.term;
+  var pm = HOST === window ? pathname.match(/(?:^|\/)(terminology|kpi)(?:\/([^/?]+))?$/) : null;
+  var st = (HOST.location.hash || "") === "" && pm
+    ? { mode: pm[1] === "kpi" ? "kpi" : "gloss", term: pm[2] ? decodeURIComponent(pm[2]) : "", letter: "" }
+    : parse(HOST.location.hash);
+  var mode = st.mode, letter = st.letter;
 
   function syncMode() {
-    var k = mode === "kpi";
+    var k = mode === "kpi", j, L;
     ROOT.className = ROOT.className.replace(/\s*tfg-kpimode/g, "") + (k ? " tfg-kpimode" : "");
     btnG.className = "tfg-togbtn" + (k ? "" : " on");
     btnK.className = "tfg-togbtn" + (k ? " on" : "");
-    btnG.setAttribute("href", hrefFor("gloss", ""));
-    btnK.setAttribute("href", hrefFor("kpi", ""));
+    btnG.setAttribute("href", hrefFor("gloss"));
+    btnK.setAttribute("href", hrefFor("kpi"));
     titleEl.firstChild.nodeValue = k ? "Key Performance Indicators" : "Terminology";
-    for (var j = 0; j < ENTRIES.length; j++) ENTRIES[j].link.setAttribute("href", hrefFor(mode, ENTRIES[j].slug));
+    for (j = 0; j < ENTRIES.length; j++) ENTRIES[j].link.setAttribute("href", hrefFor(mode, ENTRIES[j].slug));
+    for (j = 0; j < alphaLinks.length; j++) {
+      L = alphaLinks[j].getAttribute("data-letter") || "";
+      alphaLinks[j].className = alphaLinks[j].className.replace(/\s*\bon\b/g, "") + (L === letter ? " on" : "");
+      alphaLinks[j].setAttribute("aria-current", L === letter ? "true" : "false");
+    }
   }
 
   function applyFilter() {
@@ -4419,38 +4521,95 @@
     var seen = {};
     for (j = 0; j < ENTRIES.length; j++) {
       e = ENTRIES[j];
-      vis = (mode !== "kpi" || e.kpi) && (!q || e.text.indexOf(q) !== -1);
+      vis = (mode !== "kpi" || e.kpi) && (!q || e.text.indexOf(q) !== -1) &&
+        (mode === "kpi" || q || !letter || e.el.getAttribute("data-letter") === letter);
       e.el.hidden = !vis;
       if (vis) { shown++; seen[e.el.getAttribute("data-letter")] = 1; }
     }
     for (j = 0; j < letters.length; j++) letters[j].hidden = !seen[letters[j].getAttribute("data-letter")];
-    count.textContent = shown + (mode === "kpi" ? " KPIs" : " terms") + (q ? " (filtered)" : "");
+    count.textContent = shown + (mode === "kpi" ? " KPIs" : " terms") +
+      (q ? " (filtered)" : (mode !== "kpi" && letter ? " under " + letter : ""));
   }
 
+  /* Bring an element to the middle of the reader's viewport. The WordPress
+     embed frame is auto-height and never scrolls itself, so scroll the parent
+     page by the element's offset inside the frame. */
+  function reveal(el) {
+    var fe = null;
+    try { fe = window.frameElement; } catch (e) { fe = null; }
+    if (fe && window.parent !== window) {
+      var P = window.parent, r = el.getBoundingClientRect();
+      var top = fe.getBoundingClientRect().top + P.pageYOffset + r.top - Math.max(0, (P.innerHeight - r.height) / 2);
+      /* Long jumps go straight there; a smooth scroll across 800 entries is a ride. */
+      var far = Math.abs(top - P.pageYOffset) > 3 * P.innerHeight;
+      try { P.scrollTo({ top: Math.max(0, top), behavior: far ? "auto" : "smooth" }); } catch (e2) { P.scrollTo(0, Math.max(0, top)); }
+      return;
+    }
+    if (window.parent !== window) {  /* cross-origin frame: ask the embed host (te-html-embed protocol) */
+      window.parent.postMessage({ teFrame: 1, scrollTo: Math.round(el.getBoundingClientRect().top + window.pageYOffset) }, "*");
+      return;
+    }
+    el.scrollIntoView({ block: "center" });
+  }
+
+  var hitTimer;
   function focusTerm(s) {
     var j, e = null;
     for (j = 0; j < ENTRIES.length; j++) if (ENTRIES[j].slug === s) { e = ENTRIES[j]; break; }
     if (!e || (mode === "kpi" && !e.kpi)) return false;
-    if (e.el.hidden) { qEl.value = ""; applyFilter(); }  /* a filter must not hide the linked entry */
+    if (e.el.hidden) { qEl.value = ""; letter = ""; syncMode(); applyFilter(); }  /* a filter must not hide the linked entry */
+    for (j = 0; j < ENTRIES.length; j++) ENTRIES[j].el.className = ENTRIES[j].el.className.replace(/\s*\bhit\b/g, "");
     e.el.className += " hit";
-    e.el.scrollIntoView({ block: "center" });
-    setTimeout(function () { e.el.className = e.el.className.replace(/\s*\bhit\b/g, ""); }, 5000);
+    reveal(e.el);
+    clearTimeout(hitTimer);
+    hitTimer = setTimeout(function () { e.el.className = e.el.className.replace(/\s*\bhit\b/g, ""); }, 5000);
     return true;
   }
 
-  function applyView() {
-    var h = parseHash();
-    if (!h) return;  /* A-Z nav anchor: let the browser scroll, keep the view */
-    mode = h.mode; wantTerm = h.term;
+  function show(s, fromUrl) {
+    mode = s.mode; letter = s.letter || "";
+    if (letter && !fromUrl) qEl.value = "";
     syncMode(); applyFilter();
-    if (wantTerm) focusTerm(wantTerm);
+    if (s.term) focusTerm(s.term);
   }
-  window.addEventListener("hashchange", applyView);
-  var deb;
-  qEl.addEventListener("input", function () { clearTimeout(deb); deb = setTimeout(applyFilter, 120); });
+  function onUrl() { show(parse(HOST.location.hash), true); }
+  HOST.addEventListener("hashchange", onUrl);
+  HOST.addEventListener("popstate", onUrl);
 
-  syncMode(); applyFilter();
-  if (wantTerm) focusTerm(wantTerm);
+  /* Every in-app link is handled here, so it behaves the same on a plain
+     page, inside the WordPress embed frame, and on a path-served host. */
+  ROOT.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target.closest ? ev.target.closest("a") : null;
+    if (!a || !ROOT.contains(a)) return;
+    var s = null, slug;
+    if (a === btnG) s = { mode: "gloss", term: "", letter: "" };
+    else if (a === btnK) s = { mode: "kpi", term: "", letter: "" };
+    else if (a.parentNode && a.parentNode.id === "tfg-alpha") s = { mode: "gloss", term: "", letter: a.getAttribute("data-letter") || "" };
+    else if (/\btfg-(termlink|deflink)\b/.test(a.className)) {
+      slug = (a.getAttribute("href") || "").replace(/^#(kpi\/)?/, "");
+      try { slug = decodeURIComponent(slug); } catch (e) { /* keep */ }
+      s = { mode: /\btfg-deflink\b/.test(a.className) ? "gloss" : mode, term: slug, letter: "" };
+    }
+    if (!s) return;
+    ev.preventDefault(); ev.stopPropagation();
+    show(s, false);
+    writeHash(hrefFor(s.mode, s.term, s.letter));
+  });
+
+  var deb;
+  qEl.addEventListener("input", function () {
+    clearTimeout(deb);
+    deb = setTimeout(function () {
+      if (letter && qEl.value.trim()) { letter = ""; syncMode(); writeHash(hrefFor(mode)); }  /* search is global */
+      applyFilter();
+    }, 120);
+  });
+
+  show(st, true);
+  /* A deep link lands before the embed frame has its final height; aim again
+     once the page has settled. */
+  if (st.term) window.addEventListener("load", function () { setTimeout(function () { focusTerm(st.term); }, 250); });
 })();
 </script>
 </div>
