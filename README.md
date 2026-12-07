@@ -8,7 +8,9 @@ YAML the mind map viewer uses.
 
 | Page | What it is |
 |---|---|
-| `terminology.html` | Every node as a readable, searchable glossary with a KPI toggle in one self-contained file (data inlined as JSON, zero external requests). Deep links are hashes: `#<slug>` for a term, `#kpi` / `#kpi/<slug>` for KPI mode. Works identically hosted, on `file://`, and pasted into WordPress. |
+| `terminology.html` | Every node as a readable, searchable glossary with a KPI toggle in one self-contained file (every entry is static HTML, zero external requests). Deep links are hashes: `#<slug>` for a term, `#letter/<L>` for one letter, `#kpi` / `#kpi/<slug>` for KPI mode. Inside the WordPress embed iframe it reads and writes the parent page URL. Works identically hosted, on `file://`, and pasted into WordPress. |
+| `terminology.md`, `kpis.md` | Generated Markdown views of the same data (glossary A-Z; KPIs grouped by branch) for LLM/RAG ingestion, docs and Obsidian. Written by `scripts/pin_data.py`; never hand-edited. Each entry carries an `<a id="slug">` anchor matching the page's `#slug`. |
+| `data/seen_in.yaml` | Hand-edited "As seen in" map: published Tokenomics Foundation assets (title + URL) and the entry slugs that use them. `scripts/pin_data.py` renders one "As seen in:" line per listed entry on the page and in the Markdown views, and fails on unknown slugs or assets, non-canonical asset URLs, and anchors on `top_level` assets (What Is AI Tokenomics is always linked as the page itself). Edit it, then re-run `pin_data.py` with the current version, then `scripts/check_seen_in.py` (network) to confirm every asset and hand-written site link is live, unredirected, and its own `rel="canonical"`. |
 | `kiosk.html` | Portrait 1080x1920 event kiosk (from the `kiosk-mode` branch of `tokenomics_mindmap`). Loads the pinned data version and reads node `Type`. |
 | `explorer/` | Mind Map Explorer: an MCP server over the pinned mind map plus a chat page where an agent places plain-language descriptions in the map. Needs a server process; not a GitHub Pages page. See `explorer/README.md`. |
 
@@ -27,23 +29,25 @@ To pick up a new data release, vendor it, then re-pin the pages:
     git -C ../tokenomics_mindmap show v0.0.3:tokenomics_mindmap.yaml > data/v0.0.3/tokenomics_mindmap.yaml
     scripts/pin_data.py v0.0.3
 
-`scripts/pin_data.py <version>` is a one-off maintenance helper, not a page
-build. It converts the vendored YAML to JSON and rewrites only the
-`#tfg-data` block, the `DATA_VERSION` constant, and the version notes in the
-`terminology.html` header comment. The second run with the same version
-reports identical and writes nothing; the conversion refuses em/en dashes
-(house rules). `terminology.html` stays the complete, hand-editable artifact:
-per the TF Mini-Tool Guide there is no build step and no fork. Also bump
-`DEFAULT_FILE` in `kiosk.html` when pinning a new version there.
+`scripts/pin_data.py <version>` is a maintenance helper, not a page build.
+It regenerates, from the vendored YAML: the static entries between the
+`<!--tfg:entries-->` markers in `terminology.html` (one `h3` article per
+node, so the content is real HTML for crawlers and no-JavaScript readers),
+the term counts, the draft label and the header version note, plus
+`terminology.md` and `kpis.md`. A second run with the same version reports
+identical for all three files. It refuses em/en dashes, duplicate slugs and
+empty descriptions. Everything in `terminology.html` outside the markers
+stays hand-editable: per the TF Mini-Tool Guide there is no build step and
+no fork. Also bump `DEFAULT_FILE` in `kiosk.html` when pinning a new version
+there.
 
 ## terminology.html: one file, three consumers
 
 The file is a TF HTML mini-tool (see the HTML Mini-Tool Development Guide):
 one self-contained fragment, no doctype/html/head/body, zero external
 requests, ID-scoped CSS (`#te-terminology`, `tfg-` classes), one guarded ES5
-IIFE. The pinned mind map rides inside as JSON in
-`<script type="application/json" id="tfg-data">`, so nothing is fetched and
-js-yaml is not needed. It serves three consumers with no variants:
+IIFE. The pinned mind map is rendered into the page as static HTML by
+`scripts/pin_data.py`, so nothing is fetched and js-yaml is not needed. It serves three consumers with no variants:
 
 - **WordPress (the draft target):** paste the entire file into one Custom
   HTML block on a `te_page`. This is a Working Group draft: the page carries
@@ -73,9 +77,8 @@ like `scripts/serve_demo.py`, is honoured on load: the mode/slug is read
 from the path when the URL carries no hash yet. Links are never emitted as
 paths, so nothing 404s on WordPress.
 
-SEO caveat (unchanged from the 2026-10-06 review): term content arrives via
-JS, so crawlers index it only after render, and hash URLs are not per-term
-canonical URLs. Fine for an internal WG draft; if per-term SEO gets serious
+SEO caveat: term content is static HTML (crawlable without JavaScript), but
+all entries share one URL and hash anchors are not per-term canonical URLs. Fine for an internal WG draft; if per-term SEO gets serious
 the escalation is a static build emitting real pages from the pinned YAML,
 behind a host rewrite.
 
@@ -89,7 +92,7 @@ behind a host rewrite.
 - `kiosk.html` is a copy of the mindmap repo's kiosk; changes intended to be
   permanent should be sent back to `tokenomics_mindmap` before re-copying.
 - `vendor/` holds d3, js-yaml, qrcode locally for the kiosk and explorer.
-  `terminology.html` no longer uses js-yaml (data ships as JSON).
+  `terminology.html` no longer uses js-yaml (entries are static HTML).
 
 ## License
 
