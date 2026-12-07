@@ -45,73 +45,79 @@
         links work and are shareable from the page's real URL.
   SEEN IN: "As seen in" lines come from data/seen_in.yaml (hand-edited map of
         published Tokenomics Foundation assets that use a term).
-  VERSION: 0.4.0 WG draft, 2026-10-26 (embed-aware links, A-Z filter, start-here
-        definition card, "As seen in"; 0.3.0 static entries). Owner: Definitions WG.
+  VERSION: 0.4.3 WG draft, 2026-12-07 (mind map v0.0.4; "As seen in" is title
+        and link only. 0.4.2 index rail back to the toolbar and A-Z; 0.4.1
+        legibility pass, frame refits after every view change, immediate jumps;
+        0.4.0 embed-aware links, A-Z filter, start-here card, "As seen in"; 0.3.0
+        static entries). Owner: Definitions WG.
 -->
 <div id="te-terminology" data-brand="tf">
 <style>
+  /* Legibility pass (0.4.1): looser line heights, more air between entries,
+     larger definition text, and a measure capped near 70 characters. */
   #te-terminology {
     --tfg-brand: var(--color-brand-primary, #4f7cff);
     --tfg-brand2: var(--color-brand-secondary, #6b93ff);
     --tfg-ground: var(--color-surface-dark, #0a0b0f);
     --tfg-card: #17171b;
     --tfg-band: #1e1f25;
-    --tfg-border: rgba(255,255,255,.07);
+    --tfg-border: rgba(255,255,255,.08);
     --tfg-text: #fff;
-    --tfg-muted: rgba(255,255,255,.8);
-    --tfg-subtle: rgba(255,255,255,.52);
+    --tfg-muted: rgba(255,255,255,.84);
+    --tfg-subtle: rgba(255,255,255,.58);
     --tfg-kpi: #56c39a;
     --tfg-concept: #6b93ff;
     background: var(--tfg-ground); color: var(--tfg-text);
-    font: 400 16px/1.6 "Inter", system-ui, sans-serif;
-    padding: 40px 24px 80px; box-sizing: border-box;
+    font: 400 16px/1.7 "Inter", system-ui, sans-serif;
+    padding: 48px 28px 96px; box-sizing: border-box;
     position: relative;
   }
   #te-terminology .tfg-wrap { max-width: 980px; margin: 0 auto; }
-  #te-terminology .tfg-eyebrow { font: 600 12px "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--tfg-brand); margin: 0 0 10px; }
-  #te-terminology .tfg-h1 { font: 600 34px/1.15 "Inter Tight", "Inter", sans-serif; letter-spacing: -0.025em; margin: 0 0 8px; }
-  #te-terminology .tfg-draftpill { display: inline-block; vertical-align: 3px; margin-left: 10px; font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; color: #f0a03c; border: 1px solid #f0a03c; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-  #te-terminology .tfg-lede { color: var(--tfg-muted); max-width: 640px; margin: 0 0 26px; font-size: 15.5px; }
-  #te-terminology .tfg-lede a { color: var(--tfg-brand2); }
-  #te-terminology .tfg-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 22px; }
+  #te-terminology .tfg-eyebrow { font: 600 12px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; color: var(--tfg-brand); margin: 0 0 12px; }
+  #te-terminology .tfg-h1 { font: 600 34px/1.2 "Inter Tight", "Inter", sans-serif; letter-spacing: -0.02em; margin: 0 0 14px; }
+  #te-terminology .tfg-draftpill { display: inline-block; vertical-align: 4px; margin-left: 12px; font: 600 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; color: #f0a03c; border: 1px solid #f0a03c; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+  #te-terminology .tfg-lede { color: var(--tfg-muted); max-width: 64ch; margin: 0 0 32px; font-size: 16px; line-height: 1.75; }
+  #te-terminology .tfg-lede a { color: var(--tfg-brand2); text-underline-offset: 3px; }
+  #te-terminology .tfg-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 24px; }
   #te-terminology .tfg-toggle { display: inline-flex; border: 1px solid var(--tfg-border); border-radius: 10px; overflow: hidden; }
-  #te-terminology .tfg-togbtn { appearance: none; border: 0; background: transparent; color: var(--tfg-subtle); font: 600 13.5px "Inter", sans-serif; padding: 9px 18px; cursor: pointer; text-decoration: none; }
+  #te-terminology .tfg-togbtn { appearance: none; border: 0; background: transparent; color: var(--tfg-subtle); font: 600 14px/1.4 "Inter", sans-serif; padding: 10px 20px; cursor: pointer; text-decoration: none; }
   #te-terminology .tfg-togbtn.on { background: var(--tfg-brand); color: #fff; }
-  #te-terminology .tfg-search { flex: 1; min-width: 180px; background: var(--tfg-card); border: 1px solid var(--tfg-border); border-radius: 10px; color: var(--tfg-text); font: 400 14px "Inter", sans-serif; padding: 9px 14px; box-sizing: border-box; }
-  #te-terminology .tfg-count { color: var(--tfg-subtle); font: 400 13px "JetBrains Mono", ui-monospace, monospace; }
-  #te-terminology .tfg-alpha { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 26px; }
-  #te-terminology .tfg-alpha a { font: 600 12px "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-subtle); text-decoration: none; padding: 3px 7px; border-radius: 6px; border: 1px solid transparent; }
+  #te-terminology .tfg-search { flex: 1; min-width: 180px; background: var(--tfg-card); border: 1px solid var(--tfg-border); border-radius: 10px; color: var(--tfg-text); font: 400 15px/1.4 "Inter", sans-serif; padding: 10px 14px; box-sizing: border-box; }
+  #te-terminology .tfg-count { color: var(--tfg-subtle); font: 400 13px/1.5 "JetBrains Mono", ui-monospace, monospace; }
+  #te-terminology .tfg-alpha { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 36px; }
+  #te-terminology .tfg-alpha a { font: 600 12.5px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-subtle); text-decoration: none; padding: 7px 10px; border-radius: 6px; border: 1px solid transparent; }
   #te-terminology .tfg-alpha a:hover { color: #fff; border-color: var(--tfg-border); background: var(--tfg-card); }
-  #te-terminology .tfg-letter { font: 600 20px "Inter Tight", "Inter", sans-serif; color: var(--tfg-brand2); border-bottom: 1px solid var(--tfg-border); padding: 18px 0 6px; margin: 8px 0 4px; letter-spacing: -0.02em; }
-  #te-terminology .tfg-entry { border-bottom: 1px solid var(--tfg-border); padding: 14px 10px; border-radius: 8px; }
+  #te-terminology .tfg-letter { font: 600 22px/1.3 "Inter Tight", "Inter", sans-serif; color: var(--tfg-brand2); border-bottom: 1px solid var(--tfg-border); padding: 36px 0 10px; margin: 12px 0 8px; letter-spacing: -0.015em; }
+  #te-terminology .tfg-letter:first-child { padding-top: 8px; }
+  #te-terminology .tfg-entry { border-bottom: 1px solid var(--tfg-border); padding: 24px 14px 26px; border-radius: 8px; }
   #te-terminology .tfg-entry.hit { background: var(--tfg-band); border: 1px solid var(--tfg-brand); }
-  #te-terminology .tfg-term { font: 600 17px/1.4 "Inter", sans-serif; letter-spacing: 0; margin: 0 0 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  #te-terminology .tfg-termlink { color: #fff; text-decoration: none; cursor: pointer; border-bottom: 1px dotted var(--tfg-subtle); }
+  #te-terminology .tfg-term { font: 600 18px/1.45 "Inter", sans-serif; letter-spacing: -0.005em; margin: 0 0 8px; display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+  #te-terminology .tfg-termlink { color: #fff; text-decoration: none; cursor: pointer; border-bottom: 1px dotted var(--tfg-subtle); padding-bottom: 1px; }
   #te-terminology .tfg-termlink:hover { color: var(--tfg-brand2); border-bottom-color: var(--tfg-brand2); }
-  #te-terminology .tfg-badge { font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid; }
+  #te-terminology .tfg-badge { font: 600 10.5px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid; }
   #te-terminology .tfg-badge.kpi { color: var(--tfg-kpi); border-color: var(--tfg-kpi); }
   #te-terminology .tfg-badge.concept { color: var(--tfg-concept); border-color: var(--tfg-concept); }
-  #te-terminology .tfg-path { font: 400 12px "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-subtle); margin: 0 0 5px; }
-  #te-terminology .tfg-path b { color: var(--tfg-muted); font-weight: 600; }
-  #te-terminology .tfg-def { color: var(--tfg-muted); font-size: 14.5px; margin: 0; max-width: 720px; }
-  #te-terminology .tfg-links { margin: 6px 0 0; }
-  #te-terminology .tfg-links a { font: 500 12.5px "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-brand2); text-decoration: none; margin-right: 14px; }
-  #te-terminology .tfg-links a:hover { text-decoration: underline; }
-  #te-terminology .tfg-seen { margin: 6px 0 0; font-size: 13px; color: var(--tfg-subtle); }
-  #te-terminology .tfg-seen span { font: 600 10.5px "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; margin-right: 4px; }
+  #te-terminology .tfg-path { font: 400 12.5px/1.75 "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-subtle); margin: 0 0 12px; max-width: 86ch; }
+  #te-terminology .tfg-path b { color: var(--tfg-muted); font-weight: 600; padding: 0 2px; }
+  #te-terminology .tfg-def { color: var(--tfg-muted); font-size: 16px; line-height: 1.75; margin: 0; max-width: 68ch; }
+  #te-terminology .tfg-links { margin: 14px 0 0; line-height: 1.9; }
+  #te-terminology .tfg-links a { display: inline-block; font: 500 13px/1.6 "JetBrains Mono", ui-monospace, monospace; color: var(--tfg-brand2); text-decoration: none; margin-right: 20px; }
+  #te-terminology .tfg-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #te-terminology .tfg-seen { margin: 14px 0 0; font-size: 14px; line-height: 1.75; color: var(--tfg-subtle); max-width: 68ch; }
+  #te-terminology .tfg-seen span { font: 600 10.5px/1.6 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .8px; text-transform: uppercase; margin-right: 6px; }
   #te-terminology .tfg-seen a { color: var(--tfg-brand2); text-decoration: none; }
-  #te-terminology .tfg-seen a:hover { text-decoration: underline; }
-  #te-terminology .tfg-defcard { background: var(--tfg-card); border: 1px solid var(--tfg-border); border-left: 3px solid var(--tfg-brand); border-radius: 10px; padding: 16px 20px; margin: 0 0 26px; max-width: 760px; }
-  #te-terminology .tfg-defcard .tfg-eyebrow { margin: 0 0 6px; }
-  #te-terminology .tfg-defcard-q { font: 600 18px/1.35 "Inter", sans-serif; margin: 0 0 6px; }
-  #te-terminology .tfg-defcard-text { color: var(--tfg-muted); font-size: 15px; margin: 0 0 10px; }
-  #te-terminology .tfg-defcard-links { margin: 0; font-size: 13.5px; }
-  #te-terminology .tfg-defcard-links a { color: var(--tfg-brand2); text-decoration: none; margin-right: 18px; }
-  #te-terminology .tfg-defcard-links a:hover { text-decoration: underline; }
+  #te-terminology .tfg-seen a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #te-terminology .tfg-defcard { background: var(--tfg-card); border: 1px solid var(--tfg-border); border-left: 3px solid var(--tfg-brand); border-radius: 10px; padding: 22px 26px 24px; margin: 0 0 36px; max-width: 760px; }
+  #te-terminology .tfg-defcard .tfg-eyebrow { margin: 0 0 8px; }
+  #te-terminology .tfg-defcard-q { font: 600 19px/1.4 "Inter", sans-serif; margin: 0 0 10px; }
+  #te-terminology .tfg-defcard-text { color: var(--tfg-muted); font-size: 16px; line-height: 1.75; margin: 0 0 16px; max-width: 66ch; }
+  #te-terminology .tfg-defcard-links { margin: 0; font-size: 14px; line-height: 1.9; }
+  #te-terminology .tfg-defcard-links a { display: inline-block; color: var(--tfg-brand2); text-decoration: none; margin-right: 22px; }
+  #te-terminology .tfg-defcard-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
   #te-terminology .tfg-alpha a.on { color: #fff; background: var(--tfg-brand); border-color: var(--tfg-brand); }
   #te-terminology .tfg-alpha .tfg-all { display: none; }
   #te-terminology.tfg-js .tfg-alpha .tfg-all { display: inline-block; }
-  #te-terminology .tfg-foot { margin: 34px 0 0; color: var(--tfg-subtle); font-size: 12.5px; border-top: 1px solid var(--tfg-border); padding-top: 16px; }
+  #te-terminology .tfg-foot { margin: 48px 0 0; color: var(--tfg-subtle); font-size: 13.5px; line-height: 1.8; border-top: 1px solid var(--tfg-border); padding-top: 22px; }
   #te-terminology .tfg-foot a { color: var(--tfg-brand2); }
   /* Static entries: the page is the content. JS only filters and switches views. */
   #te-terminology .tfg-bar { display: none; }
@@ -120,12 +126,20 @@
   #te-terminology .tfg-term a { font: inherit; }
   /* KPI view: same markup, filtered to type KPI and laid out as cards */
   #te-terminology.tfg-kpimode .tfg-alpha, #te-terminology.tfg-kpimode .tfg-letter { display: none; }
-  #te-terminology.tfg-kpimode .tfg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-  #te-terminology.tfg-kpimode .tfg-entry { background: var(--tfg-card); border: 1px solid var(--tfg-border); border-left: 3px solid var(--tfg-kpi); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  #te-terminology.tfg-kpimode .tfg-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  #te-terminology.tfg-kpimode .tfg-entry { background: var(--tfg-card); border: 1px solid var(--tfg-border); border-left: 3px solid var(--tfg-kpi); border-radius: 10px; padding: 20px 22px 22px; min-width: 0; }
   #te-terminology.tfg-kpimode .tfg-entry.hit { outline: 2px solid var(--tfg-brand); background: var(--tfg-band); }
-  #te-terminology.tfg-kpimode .tfg-term { font-size: 15.5px; }
+  #te-terminology.tfg-kpimode .tfg-term { font-size: 16.5px; }
+  #te-terminology.tfg-kpimode .tfg-def { font-size: 15px; }
   #te-terminology .tfg-def, #te-terminology .tfg-path { overflow-wrap: anywhere; }
-  @media (max-width: 480px) { #te-terminology { padding: 28px 16px 60px; } #te-terminology .tfg-h1 { font-size: 28px; } }
+  @media (max-width: 480px) {
+    #te-terminology { padding: 32px 16px 64px; }
+    #te-terminology .tfg-h1 { font-size: 28px; }
+    #te-terminology .tfg-entry { padding: 20px 6px 22px; }
+    #te-terminology .tfg-def { font-size: 15.5px; }
+    #te-terminology .tfg-defcard { padding: 18px 18px 20px; }
+    #te-terminology .tfg-letter { padding-top: 28px; }
+  }
   @media (prefers-reduced-motion: reduce) { #te-terminology * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
 <div class="tfg-wrap">
@@ -4665,27 +4679,47 @@
     for (j = 0; j < letters.length; j++) letters[j].hidden = !seen[letters[j].getAttribute("data-letter")];
     count.textContent = shown + (mode === "kpi" ? " KPIs" : " terms") +
       (q ? " (filtered)" : (mode !== "kpi" && letter ? " under " + letter : ""));
+    fitFrame();
+  }
+
+  /* The embed sizes its frame once, at load. Refit it after every view change,
+     so switching modes or filtering never clips entries or leaves a gap. */
+  function fitFrame() {
+    var fe = null;
+    try { fe = window.frameElement; } catch (e) { fe = null; }
+    if (!fe) return;
+    var h = Math.ceil(ROOT.getBoundingClientRect().bottom + window.pageYOffset);
+    if (Math.abs(fe.offsetHeight - h) > 1) fe.style.height = h + "px";
+  }
+
+  /* Jump straight to a position. The site theme sets scroll-behavior: smooth,
+     which turns a jump across 800 entries into a long ride, so it is switched
+     off for the duration of the call. */
+  function jumpTo(win, y) {
+    var de = win.document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    win.scrollTo(0, Math.max(0, Math.round(y)));
+    de.style.scrollBehavior = prev;
   }
 
   /* Bring an element to the middle of the reader's viewport. The WordPress
      embed frame is auto-height and never scrolls itself, so scroll the parent
      page by the element's offset inside the frame. */
-  function reveal(el) {
-    var fe = null;
+  function reveal(el, atTop) {
+    var fe = null, r = el.getBoundingClientRect();
     try { fe = window.frameElement; } catch (e) { fe = null; }
     if (fe && window.parent !== window) {
-      var P = window.parent, r = el.getBoundingClientRect();
-      var top = fe.getBoundingClientRect().top + P.pageYOffset + r.top - Math.max(0, (P.innerHeight - r.height) / 2);
-      /* Long jumps go straight there; a smooth scroll across 800 entries is a ride. */
-      var far = Math.abs(top - P.pageYOffset) > 3 * P.innerHeight;
-      try { P.scrollTo({ top: Math.max(0, top), behavior: far ? "auto" : "smooth" }); } catch (e2) { P.scrollTo(0, Math.max(0, top)); }
+      var P = window.parent, y = fe.getBoundingClientRect().top + r.top;
+      if (atTop && y >= 0) return;  /* already on screen: leave the reader where they are */
+      jumpTo(P, P.pageYOffset + y - (atTop ? 16 : Math.max(0, (P.innerHeight - r.height) / 2)));
       return;
     }
     if (window.parent !== window) {  /* cross-origin frame: ask the embed host (te-html-embed protocol) */
-      window.parent.postMessage({ teFrame: 1, scrollTo: Math.round(el.getBoundingClientRect().top + window.pageYOffset) }, "*");
+      window.parent.postMessage({ teFrame: 1, scrollTo: Math.round(r.top + window.pageYOffset) }, "*");
       return;
     }
-    el.scrollIntoView({ block: "center" });
+    if (atTop && r.top >= 0) return;
+    jumpTo(window, window.pageYOffset + r.top - (atTop ? 16 : Math.max(0, (window.innerHeight - r.height) / 2)));
   }
 
   var hitTimer;
@@ -4707,6 +4741,8 @@
     if (letter && !fromUrl) qEl.value = "";
     syncMode(); applyFilter();
     if (s.term) focusTerm(s.term);
+    railCur = "";
+    updateRail();
   }
   function onUrl() { show(parse(HOST.location.hash), true); }
   HOST.addEventListener("hashchange", onUrl);
@@ -4730,6 +4766,7 @@
     if (!s) return;
     ev.preventDefault(); ev.stopPropagation();
     show(s, false);
+    if (!s.term) reveal(ROOT.querySelector(".tfg-bar"), true);
     writeHash(hrefFor(s.mode, s.term, s.letter));
   });
 
@@ -4742,6 +4779,112 @@
     }, 120);
   });
 
+
+  /* Index rail: a floating way back to the toolbar and A-Z nav once they have
+     scrolled away. The embed frame is auto-height and never scrolls, so a
+     fixed element inside it would scroll off with the content; the rail is
+     therefore mounted in the host page (same-origin srcdoc embed) or in this
+     page when the block runs standalone. Cross-origin frames get no rail. */
+  var RAIL = null, railTop = null, railBtns = [], railCur = "", railTick = 0;
+  var barEl = ROOT.querySelector(".tfg-bar"), alphaEl = ROOT.querySelector("#tfg-alpha");
+  function frameTop() {
+    var fe = null;
+    try { fe = window.frameElement; } catch (e) { fe = null; }
+    return fe && HOST !== window ? fe.getBoundingClientRect().top : 0;
+  }
+  function goIndex() {
+    var y = frameTop() + barEl.getBoundingClientRect().top;
+    if (y < 0 || y > HOST.innerHeight) jumpTo(HOST, HOST.pageYOffset + y - 16);
+    var tb = mode === "kpi" ? btnK : btnG;  /* not the search box: focusing it would open the keyboard on phones */
+    try { tb.focus({ preventScroll: true }); } catch (e) { tb.focus(); }
+  }
+  function buildRail() {
+    var D;
+    try { D = HOST.document; D.body.appendChild; } catch (e) { return; }
+    if (!D.getElementById("tfg-rail-css")) {
+      var css = D.createElement("style");
+      css.id = "tfg-rail-css";
+      css.textContent =
+        '#tfg-rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:1px;padding:6px 5px 8px;' +
+        'background:rgba(23,23,27,.94);border:1px solid rgba(255,255,255,.1);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.45);' +
+        'font:600 11.5px/1 "JetBrains Mono",ui-monospace,monospace;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}' +
+        '#tfg-rail.on{opacity:1;visibility:visible;transition:opacity .12s}' +
+        '#tfg-rail button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.58);font:inherit;padding:4px 9px;border-radius:6px;cursor:pointer;text-align:center}' +
+        '#tfg-rail button:hover{color:#fff;background:#1e1f25}' +
+        '#tfg-rail button:focus-visible{outline:none;color:#fff;box-shadow:0 0 0 2px #6b93ff}' +
+        '#tfg-rail button.cur{color:#fff;background:#4f7cff}' +
+        '#tfg-rail .tfg-rail-top{color:#6b93ff;letter-spacing:.6px;padding:7px 9px 9px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:6px 6px 0 0}' +
+        '#tfg-rail.kpi .tfg-rail-l{display:none}#tfg-rail.kpi .tfg-rail-top{margin:0;border:0;border-radius:6px}' +
+        '@media (max-width:1099px),(max-height:719px){#tfg-rail{top:auto;bottom:16px;transform:none;padding:0;border-radius:999px}' +
+        '#tfg-rail .tfg-rail-l{display:none}#tfg-rail .tfg-rail-top{margin:0;border:0;border-radius:999px;padding:11px 16px;font-size:12.5px}}' +
+        '@media (prefers-reduced-motion:reduce){#tfg-rail,#tfg-rail.on{transition:none}}';
+      D.head.appendChild(css);
+    }
+    RAIL = D.createElement("nav");
+    RAIL.id = "tfg-rail";
+    RAIL.setAttribute("aria-label", "Jump back to the index");
+    railTop = D.createElement("button");
+    railTop.type = "button";
+    railTop.className = "tfg-rail-top";
+    railTop.textContent = "↑ Index";
+    railTop.setAttribute("aria-label", "Back to search and the A to Z index");
+    RAIL.appendChild(railTop);
+    for (var j = 0; j < alphaLinks.length; j++) {
+      var L = alphaLinks[j].getAttribute("data-letter");
+      if (!L) continue;
+      var b = D.createElement("button");
+      b.type = "button";
+      b.className = "tfg-rail-l";
+      b.textContent = L;
+      b.setAttribute("data-letter", L);
+      b.setAttribute("aria-label", "Show terms under " + L);
+      RAIL.appendChild(b);
+      railBtns.push(b);
+    }
+    RAIL.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("button") : null;
+      if (!t) return;
+      ev.preventDefault();
+      if (t === railTop) { goIndex(); return; }
+      var s = { mode: "gloss", term: "", letter: t.getAttribute("data-letter") };
+      show(s, false);
+      writeHash(hrefFor(s.mode, s.term, s.letter));
+      goIndex();
+    });
+    D.body.appendChild(RAIL);
+    window.addEventListener("pagehide", function () { if (RAIL && RAIL.parentNode) RAIL.parentNode.removeChild(RAIL); });
+    HOST.addEventListener("scroll", queueRail, { passive: true });
+    HOST.addEventListener("resize", queueRail);
+  }
+  function queueRail() {
+    if (railTick) return;
+    railTick = (HOST.requestAnimationFrame || setTimeout)(function () { railTick = 0; updateRail(); });
+  }
+  function updateRail() {
+    if (!RAIL) return;
+    var off = frameTop(), k = mode === "kpi", j, cur = "";
+    var navBottom = off + (k ? barEl : alphaEl).getBoundingClientRect().bottom;
+    var listBottom = off + ROOT.getBoundingClientRect().bottom;
+    var on = navBottom < 0 && listBottom > HOST.innerHeight * 0.4;
+    RAIL.className = (on ? "on" : "") + (k ? " kpi" : "");
+    RAIL.setAttribute("aria-hidden", on ? "false" : "true");
+    if (!on || k) return;
+    if (letter) cur = letter;
+    else for (j = 0; j < letters.length; j++) {
+      if (letters[j].hidden) continue;
+      if (off + letters[j].getBoundingClientRect().top <= HOST.innerHeight * 0.3) cur = letters[j].getAttribute("data-letter");
+      else break;
+    }
+    if (cur === railCur) return;
+    railCur = cur;
+    for (j = 0; j < railBtns.length; j++) {
+      var c = railBtns[j].getAttribute("data-letter") === cur;
+      railBtns[j].className = "tfg-rail-l" + (c ? " cur" : "");
+      if (c) railBtns[j].setAttribute("aria-current", "true"); else railBtns[j].removeAttribute("aria-current");
+    }
+  }
+
+  buildRail();
   show(st, true);
   /* A deep link lands before the embed frame has its final height; aim again
      once the page has settled. */
