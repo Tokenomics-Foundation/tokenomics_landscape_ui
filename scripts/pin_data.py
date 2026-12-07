@@ -73,13 +73,20 @@ def slugify(s):
     return re.sub(r"^-+|-+$", "", re.sub(r"[^a-z0-9]+", "-", s.lower()))
 
 
+def as_list(v):
+    # A bare string is one link; iterating it would emit one link per character.
+    if not v:
+        return []
+    return [v] if isinstance(v, str) else list(v)
+
+
 def flatten(name, node, path, out):
     out.append({
         "name": name,
         "path": path,
         "type": node.get("Type") or "Concept",
         "desc": node.get("Description") or "",
-        "links": node.get("Links") or [],
+        "links": as_list(node.get("Links")),
         "slug": slugify(path.replace(" > ", " ")),
     })
     for k, v in (node.get("children") or {}).items():
@@ -112,6 +119,12 @@ def load_seen(terms):
     if not path.is_file():
         return
     raw = parse_yaml(path) or {}
+    for t in terms:
+        for l in t["links"]:
+            if re.match(r"https?://(www\.)?tokeneconomics\.com(/|$)", str(l)):
+                sys.exit("pin_data: mind map node %r carries Foundation link %s in Links. Links are external "
+                         "sources only; list the asset in data/seen_in.yaml (\"As seen in\") and drop the "
+                         "link from the mind map." % (t["path"], l))
     if any(d in json.dumps(raw, ensure_ascii=False) for d in DASHES):
         sys.exit("pin_data: data/seen_in.yaml contains an em/en dash; house rules forbid it.")
     assets = raw.get("assets") or {}
@@ -133,7 +146,11 @@ def load_seen(terms):
             if a.get("top_level") and u.get("anchor"):
                 sys.exit("pin_data: data/seen_in.yaml: %r links an anchor on %r, which is top_level: "
                          "uses must link the canonical page itself." % (slug, u.get("asset")))
-            label = a["title"] + (" (%s)" % u["note"] if u.get("note") else "")
+            extra = set(u) - {"asset", "anchor"}
+            if extra:
+                sys.exit("pin_data: data/seen_in.yaml: %r use of %r has %s; a use is the asset title and "
+                         "link only, no notes explaining relevance." % (slug, u.get("asset"), sorted(extra)))
+            label = a["title"]
             url = a["url"] + ("#" + u["anchor"] if u.get("anchor") else "")
             out.append({"label": label, "url": url})
         by_slug[slug]["seen"] = out

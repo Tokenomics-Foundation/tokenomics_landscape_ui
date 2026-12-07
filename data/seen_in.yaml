@@ -14,16 +14,20 @@
 #         slash, no query, no fragment). top_level: true means every use
 #         links the page itself, so anchors are refused.
 # terms:  entry slug (the #slug deep link on the page) -> list of uses.
-#         A use is an asset id, or {asset: <id>, note: <short label>,
-#         anchor: <fragment on that asset, without the #>}.
+#         A use is an asset id, or {asset: <id>, anchor: <fragment on that
+#         asset, without the #>}. A use renders as the asset title, linked;
+#         no notes or labels explaining relevance (pin_data.py refuses them).
 #
 # Where the uses come from (checked against the live pages 2026-10-27):
 # - what-is: the Terminology Reference and the three stage sections of
-#   What Is AI Tokenomics. Its terms with no glossary entry yet (Energy,
-#   intelligence, value; Inference; Interactivity; Jevons paradox; Token;
-#   Tokenmaxing) are mind map gaps, not omissions here.
+#   What Is AI Tokenomics. Its terms with no glossary entry (Energy,
+#   intelligence, value; Inference) are left out of the mind map by decision,
+#   not omissions here.
+#
+# Foundation assets are cited here, never in the mind map's Links (external
+# sources only); pin_data.py refuses a tokeneconomics.com URL in Links.
 # - every other asset: terms that head a section of that page or are
-#   defined there in bold. Layer notes follow the stack paper's L0 to L6.
+#   defined there in bold.
 
 assets:
   what-is:
@@ -34,13 +38,13 @@ assets:
     title: The Seven-Layer Tokenomics Stack
     url: https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack/
   seven-layer-paper:
-    title: The Seven-Layer Tokenomics Stack (paper)
+    title: The Seven-Layer Tokenomics Stack Paper
     url: https://www.tokeneconomics.com/projects/the-seven-layer-tokenomics-stack-paper/
   big-t:
     title: Big-T Notation
     url: https://www.tokeneconomics.com/projects/big-t-notation/
   big-t-paper:
-    title: Big-T Notation (paper)
+    title: Big-T Notation Paper
     url: https://www.tokeneconomics.com/projects/big-t-notation-paper/
   personas:
     title: Personas and Operating Model Map
@@ -63,6 +67,12 @@ assets:
   routing-wars:
     title: "Tokenomics Brief #16: Routing Wars"
     url: https://www.tokeneconomics.com/insights/podcast-16-of-tokenomics-brief-routing-wars-tokenomics-in-action/
+  ai-value-data-layer:
+    title: AI Value Data Layer
+    url: https://www.tokeneconomics.com/insights/ai-value-data-layer/
+  value-attribution-architecture:
+    title: Value Attribution Data Architecture
+    url: https://www.tokeneconomics.com/projects/value-attribution-data-architecture/
 
 terms:
   # Root and the three stages
@@ -85,29 +95,39 @@ terms:
     - big-t
   tokenomics-production-hardware-capacity-facilities-ai-factory:
     - what-is
-  tokenomics-production-model-architecture-context-context-window-length:
+  tokenomics-production-model-architecture-context-window-context-window-length:
     - what-is
     - big-t-paper
   tokenomics-value-unit-economics-cost-denominators-cost-per-token:
     - what-is
-    - {asset: seven-layer-stack, note: L1}
+    - seven-layer-stack
   tokenomics-production-serving-kv-cache:
     - what-is
     - {asset: cache-explainer, anchor: tcTheOneThing}
   tokenomics-consumption-optimization-routing:
     - what-is
-    - {asset: seven-layer-stack, note: L5}
+    - seven-layer-stack
     - {asset: cache-explainer, anchor: tcModelSwitching}
     - routing-wars
   tokenomics-production-training-quantization:
     - what-is
-    - {asset: seven-layer-stack, note: L4}
+    - seven-layer-stack
+  tokenomics-production-tokenization-token:
+    - what-is
+  tokenomics-production-serving-performance-interactivity:
+    - what-is
+  tokenomics-consumption-optimization-model-selection-tokenmaxing:
+    - what-is
+  tokenomics-consumption-demand-jevons-paradox:
+    - what-is
   tokenomics-production-model-architecture-reasoning-and-test-time-compute-reasoning-tokens:
     - what-is
     - big-t-paper
     - focus-1-5
 
   # Cache Explainer
+  tokenomics-consumption-optimization-caching:
+    - cache-explainer
   tokenomics-consumption-optimization-caching-cache-measurement-cache-hit-rate:
     - {asset: cache-explainer, anchor: tcMonitoring}
   tokenomics-consumption-optimization-caching-cache-measurement-cache-cost-efficiency:
@@ -117,17 +137,17 @@ terms:
 
   # Seven-Layer Tokenomics Stack paper
   tokenomics-production-hardware-capacity-power-cooling:
-    - {asset: seven-layer-paper, note: L1}
+    - seven-layer-paper
   tokenomics-production-serving-inference-engines:
-    - {asset: seven-layer-paper, note: L3}
+    - seven-layer-paper
   tokenomics-consumption-optimization-model-selection:
-    - {asset: seven-layer-paper, note: L4}
+    - seven-layer-paper
   tokenomics-consumption-optimization-routing-proxy:
-    - {asset: seven-layer-paper, note: L5}
+    - seven-layer-paper
   tokenomics-consumption-optimization-routing-router:
-    - {asset: seven-layer-paper, note: L5}
+    - seven-layer-paper
   tokenomics-consumption-guardrails:
-    - {asset: seven-layer-paper, note: L5}
+    - seven-layer-paper
 
   # AI Value Classification
   tokenomics-value-business-outcomes-value-categorization:
@@ -146,6 +166,7 @@ terms:
     - value-classification
   tokenomics-value-business-outcomes-value-categorization-product-quality:
     - value-classification
+    - {asset: ai-value-data-layer, anchor: how-it-fits}
   tokenomics-value-business-outcomes-value-categorization-revenue-enablement:
     - value-classification
   tokenomics-value-business-outcomes-value-categorization-risk-reduction:
@@ -156,12 +177,16 @@ terms:
     - value-classification
   tokenomics-value-business-outcomes-value-measurement-quality-floor:
     - value-classification
+    - ai-value-data-layer
+    - {asset: value-attribution-architecture, anchor: 2-4-2-two-quality-gates}
   tokenomics-value-business-outcomes-value-measurement-maturity-staging:
     - value-classification
   tokenomics-value-business-outcomes-value-measurement-cost-boundary:
     - value-classification
   tokenomics-value-business-outcomes-value-measurement-cost-boundary-attribution-grain:
     - value-classification
+    - {asset: ai-value-data-layer, anchor: five-islands}
+    - {asset: value-attribution-architecture, anchor: 2-1-2-dataset-joins}
   tokenomics-value-business-outcomes-value-measurement-claim-chain:
     - value-classification
   tokenomics-value-business-outcomes-value-measurement-claim-chain-observe:
@@ -178,9 +203,30 @@ terms:
   # FOCUS 1.5, Total Cost of AI, Insights
   tokenomics-consumption-observability-standards-open-specifications-focus:
     - focus-1-5
+    - {asset: ai-value-data-layer, anchor: proposal}
+    - {asset: value-attribution-architecture, anchor: 1-2-standards-and-sources}
   tokenomics-value-business-case-tca:
     - tca
   tokenomics-value-unit-economics:
     - metlife
   tokenomics-value-business-case-build-vs-buy:
     - routing-wars
+
+  # Data Attribution articles (Shawn Alpay), uses checked against the live pages 2026-12-07
+  tokenomics-value-business-outcomes-outcome-kpis-cost-per-outcome:
+    - ai-value-data-layer
+    - {asset: value-attribution-architecture, anchor: 2-4-4-workload-metrics}
+  tokenomics-value-business-outcomes-outcome-kpis-cost-per-value:
+    - ai-value-data-layer
+  tokenomics-value-business-case-workloads-use-cases:
+    - {asset: value-attribution-architecture, anchor: 2-6-attribution-modes}
+  tokenomics-consumption-observability-standards-open-specifications-opentelemetry:
+    - {asset: ai-value-data-layer, anchor: proposal}
+    - {asset: value-attribution-architecture, anchor: 2-2-telemetry-schema}
+  tokenomics-consumption-observability-telemetry-sources-traces:
+    - {asset: value-attribution-architecture, anchor: 2-3-aggregation-allocation}
+  tokenomics-consumption-observability-practices-tag-propagation:
+    - {asset: ai-value-data-layer, anchor: proposal}
+  tokenomics-value-unit-economics-cost-drivers-retry-and-failure-rate:
+    - ai-value-data-layer
+    - {asset: value-attribution-architecture, anchor: 2-4-scrap-friction-and-rework}
