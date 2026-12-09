@@ -16,18 +16,30 @@ YAML the mind map viewer uses.
 
 ## Data versioning
 
-`tokenomics_mindmap` is referenced only by named version. Released YAMLs are
-vendored under `data/<version>/tokenomics_mindmap.yaml`; released versions
-stay immutable, and a booth kiosk only changes when you deliberately point it
-at a new version:
+`tokenomics_mindmap` is referenced only by named version. Only versions a
+view still loads are vendored under `data/<version>/tokenomics_mindmap.yaml`;
+older ones live in git history here and in the mind map repo's tags. A vendored
+file is never edited, and a booth kiosk only changes when you deliberately
+point it at a new version:
 
-    data/v0.0.3/tokenomics_mindmap.yaml   # sha256 0ce6e8d0a4cd9d58...3f8f9c91, tag v0.0.3
-    data/v0.0.2/tokenomics_mindmap.yaml   # sha256 472b6feb8463a153...cfb835a3d, tag v0.0.2
+    data/v0.0.5/tokenomics_mindmap.yaml   # sha256 9b4eec4bd287fc4b...ba14ee, tag v0.0.5 (terminology, kiosk)
+    data/v0.0.3/tokenomics_mindmap.yaml   # sha256 0ce6e8d0a4cd9d58...3f8f9c91, tag v0.0.3 (explorer)
 
 To pick up a new data release, vendor it, then re-pin the pages:
 
-    git -C ../tokenomics_mindmap show v0.0.3:tokenomics_mindmap.yaml > data/v0.0.3/tokenomics_mindmap.yaml
-    scripts/pin_data.py v0.0.3
+    git -C ../tokenomics_mindmap show v0.0.5:tokenomics_mindmap.yaml > data/v0.0.5/tokenomics_mindmap.yaml
+    scripts/pin_data.py v0.0.5
+
+Delete a version folder once nothing loads it: check `DEFAULT_FILE` in
+`kiosk.html`, `DATA_VERSION` in `explorer/server.py`, and the version in the
+`terminology.html` pill.
+
+TODO (next release without a deadline): evaluate replacing the vendored
+folders with a git submodule of `tokenomics_mindmap` checked out at the
+release tag. It would remove the copy-and-checksum step and keep all views on
+one version. Check first that GitHub Pages builds with the submodule (https
+URL in `.gitmodules`), then repoint `pin_data.py`, `kiosk.html`, and
+`explorer/server.py`.
 
 `scripts/pin_data.py <version>` is a maintenance helper, not a page build.
 It regenerates, from the vendored YAML: the static entries between the
