@@ -70,9 +70,15 @@ assets:
   ai-value-data-layer:
     title: AI Value Data Layer
     url: https://www.tokeneconomics.com/insights/ai-value-data-layer/
-  value-attribution-architecture:
-    title: Value Attribution Data Architecture
-    url: https://www.tokeneconomics.com/projects/value-attribution-data-architecture/
+  vest:
+    title: Value Evidence for Spend and Telemetry (VEST) Project
+    url: https://www.tokeneconomics.com/projects/vest/
+  vest-schema:
+    title: Value Evidence for Spend and Telemetry (VEST) Schema
+    url: https://www.tokeneconomics.com/projects/vest/schema/
+  vest-semconv:
+    title: FOCUS Semantic Conventions for OpenTelemetry
+    url: https://www.tokeneconomics.com/projects/vest/focus-otel-semconv/
 
 terms:
   # Root and the three stages
@@ -178,7 +184,7 @@ terms:
   tokenomics-value-business-outcomes-value-measurement-quality-floor:
     - value-classification
     - ai-value-data-layer
-    - {asset: value-attribution-architecture, anchor: 2-4-2-two-quality-gates}
+    - {asset: vest-schema, anchor: 2-4-2-two-quality-gates}
   tokenomics-value-business-outcomes-value-measurement-maturity-staging:
     - value-classification
   tokenomics-value-business-outcomes-value-measurement-cost-boundary:
@@ -186,7 +192,7 @@ terms:
   tokenomics-value-business-outcomes-value-measurement-cost-boundary-attribution-grain:
     - value-classification
     - {asset: ai-value-data-layer, anchor: five-islands}
-    - {asset: value-attribution-architecture, anchor: 2-1-2-dataset-joins}
+    - {asset: vest-schema, anchor: 2-1-2-dataset-joins}
   tokenomics-value-business-outcomes-value-measurement-claim-chain:
     - value-classification
   tokenomics-value-business-outcomes-value-measurement-claim-chain-observe:
@@ -204,7 +210,8 @@ terms:
   tokenomics-consumption-observability-standards-open-specifications-focus:
     - focus-1-5
     - {asset: ai-value-data-layer, anchor: proposal}
-    - {asset: value-attribution-architecture, anchor: 1-2-standards-and-sources}
+    - {asset: vest-schema, anchor: 1-2-standards-and-sources}
+    - {asset: vest-semconv, anchor: 3-5-joining-to-cost-and-usage}
   tokenomics-value-business-case-tca:
     - tca
   tokenomics-value-unit-economics:
@@ -212,21 +219,27 @@ terms:
   tokenomics-value-business-case-build-vs-buy:
     - routing-wars
 
-  # Data Attribution articles (Shawn Alpay), uses checked against the live pages 2026-12-07
+  # VEST pages and the AI Value Data Layer article, uses checked against the live pages 2026-12-09
+  tokenomics-consumption-observability-standards-open-specifications-vest:
+    - vest
+    - {asset: vest-schema, anchor: 1-1-five-datasets}
+    - {asset: vest-semconv, anchor: 1-2-where-this-fits}
   tokenomics-value-business-outcomes-outcome-kpis-cost-per-outcome:
     - ai-value-data-layer
-    - {asset: value-attribution-architecture, anchor: 2-4-4-workload-metrics}
+    - {asset: vest-schema, anchor: 2-4-4-workload-metrics}
   tokenomics-value-business-outcomes-outcome-kpis-cost-per-value:
     - ai-value-data-layer
   tokenomics-value-business-case-workloads-use-cases:
-    - {asset: value-attribution-architecture, anchor: 2-6-attribution-modes}
+    - {asset: vest-schema, anchor: 2-6-attribution-modes}
   tokenomics-consumption-observability-standards-open-specifications-opentelemetry:
     - {asset: ai-value-data-layer, anchor: proposal}
-    - {asset: value-attribution-architecture, anchor: 2-2-telemetry-schema}
+    - {asset: vest-schema, anchor: 2-2-telemetry-schema}
+    - {asset: vest-semconv, anchor: 2-attribute-definitions}
   tokenomics-consumption-observability-telemetry-sources-traces:
-    - {asset: value-attribution-architecture, anchor: 2-3-aggregation-allocation}
+    - {asset: vest-schema, anchor: 2-3-aggregation-allocation}
   tokenomics-consumption-observability-practices-tag-propagation:
     - {asset: ai-value-data-layer, anchor: proposal}
+    - {asset: vest-semconv, anchor: 3-1-where-attributes-go}
   tokenomics-value-unit-economics-cost-drivers-retry-and-failure-rate:
     - ai-value-data-layer
-    - {asset: value-attribution-architecture, anchor: 2-4-scrap-friction-and-rework}
+    - {asset: vest-schema, anchor: 2-4-scrap-friction-and-rework}
