@@ -12,7 +12,7 @@
         with zero external requests: no doctype/html/head/body, no js-yaml, no
         fetch, no query strings. Paste the whole file into one Custom HTML block
         on a te_page and it just runs.
-  DATA: pinned to a named version of tokenomics_mindmap.yaml (v0.0.4). The
+  DATA: pinned to a named version of tokenomics_mindmap.yaml (v0.0.5). The
         entries between the tfg:entries markers are GENERATED from the vendored
         YAML by scripts/pin_data.py <version> (repo root); it rewrites only the
         marked regions (entries, term counts, draft label, this version note)
@@ -45,8 +45,9 @@
         links work and are shareable from the page's real URL.
   SEEN IN: "As seen in" lines come from data/seen_in.yaml (hand-edited map of
         published Tokenomics Foundation assets that use a term).
-  VERSION: 0.4.3 WG draft, 2026-12-07 (mind map v0.0.4; "As seen in" is title
-        and link only. 0.4.2 index rail back to the toolbar and A-Z; 0.4.1
+  VERSION: 0.4.4 WG draft, 2026-12-10 (mind map v0.0.5; VEST entry, "As seen
+        in" cites the VEST pages. 0.4.3 "As seen in" is title and link only;
+        0.4.2 index rail back to the toolbar and A-Z; 0.4.1
         legibility pass, frame refits after every view change, immediate jumps;
         0.4.0 embed-aware links, A-Z filter, start-here card, "As seen in"; 0.3.0
         static entries). Owner: Definitions WG.
@@ -144,7 +145,7 @@
 </style>
 <div class="tfg-wrap">
   <p class="tfg-eyebrow">Tokenomics Foundation &middot; Definitions Working Group</p>
-  <h1 class="tfg-h1" id="tfg-title">Terminology<span class="tfg-draftpill" id="tfg-draftpill"><!--tfg:pill-->Working Group draft &middot; mind map v0.0.4<!--/tfg:pill--></span></h1>
+  <h1 class="tfg-h1" id="tfg-title">Terminology<span class="tfg-draftpill" id="tfg-draftpill"><!--tfg:pill-->Working Group draft &middot; mind map v0.0.5<!--/tfg:pill--></span></h1>
   <p class="tfg-lede">Every term and metric from the Tokenomics mind map, flattened for reading and review. The canonical interactive view lives in <a id="tfg-maplink" href="https://www.tokeneconomics.com/projects/ai-tokenomics-mind-map/">the mind map viewer</a>.</p>
   <aside class="tfg-defcard" aria-label="Definition of AI Tokenomics">
     <p class="tfg-eyebrow">Start here</p>
@@ -415,7 +416,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-cost-boundary-attribution-grain">Attribution grain</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Cost boundary <b>&rsaquo;</b> Attribution grain</p>
       <p class="tfg-def">For a claim and a cost to compose into a return, TCA has to land on the same workload boundary as the outcome. The value side defines the grain; the requirement is stated here and the solution is being built separately.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a>, <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#five-islands">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-1-2-dataset-joins">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a>, <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#five-islands">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-1-2-dataset-joins">Value Evidence for Spend and Telemetry (VEST) Schema</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-model-architecture-modality-audio-speech" data-type="Concept" data-letter="A">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-modality-audio-speech">Audio / speech</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -1138,7 +1139,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-outcome-kpis-cost-per-outcome">Cost per outcome</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Outcome KPIs <b>&rsaquo;</b> Cost per outcome</p>
       <p class="tfg-def">Total cost divided by completed business results that succeeded, not by every attempt. The natural bridge from unit economics into business outcomes; attempts that failed belong in cost per task.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-4-4-workload-metrics">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-4-4-workload-metrics">Value Evidence for Spend and Telemetry (VEST) Schema</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-value-unit-economics-cost-denominators-cost-per-request" data-type="KPI" data-letter="C">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics-cost-denominators-cost-per-request">Cost per request</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -1663,7 +1664,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-standards-open-specifications-focus">FOCUS</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Observability <b>&rsaquo;</b> Standards / Open Specifications <b>&rsaquo;</b> FOCUS</p>
       <p class="tfg-def">The open specification for normalizing billing and usage data across providers, which makes cross-vendor comparison possible.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/">What FOCUS 1.5 Does for AI Cost</a>, <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#proposal">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#1-2-standards-and-sources">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/what-1-5-does-for-ai-cost-and-what-it-does-not/">What FOCUS 1.5 Does for AI Cost</a>, <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#proposal">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#1-2-standards-and-sources">Value Evidence for Spend and Telemetry (VEST) Schema</a>, <a href="https://www.tokeneconomics.com/projects/vest/focus-otel-semconv/#3-5-joining-to-cost-and-usage">FOCUS Semantic Conventions for OpenTelemetry</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-quantization-precision-formats-fp8" data-type="Concept" data-letter="F">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-quantization-precision-formats-fp8">FP8</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -2697,7 +2698,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-standards-open-specifications-opentelemetry">OpenTelemetry</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Observability <b>&rsaquo;</b> Standards / Open Specifications <b>&rsaquo;</b> OpenTelemetry</p>
       <p class="tfg-def">The vendor-neutral standard for traces and metrics, including conventions for generative AI calls.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#proposal">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-2-telemetry-schema">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#proposal">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-2-telemetry-schema">Value Evidence for Spend and Telemetry (VEST) Schema</a>, <a href="https://www.tokeneconomics.com/projects/vest/focus-otel-semconv/#2-attribute-definitions">FOCUS Semantic Conventions for OpenTelemetry</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-operations" data-type="Concept" data-letter="O">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-operations">Operations</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3157,7 +3158,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-outcomes-value-measurement-quality-floor">Quality Floor</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Outcomes <b>&rsaquo;</b> Value Measurement <b>&rsaquo;</b> Quality Floor</p>
       <p class="tfg-def">The pass bar for acceptable AI output on a specific workload: a binary pass signal on every AI output before a task is submitted or takes effect, not a multiplier and not the check on the task or outcome itself. Value only counts when output clears the floor, cheap output that misses it is waste, and full utilization of a model that misses it is waste rather than efficiency.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a>, <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-4-2-two-quality-gates">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/ai-value-classification/">AI Value Classification</a>, <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-4-2-two-quality-gates">Value Evidence for Spend and Telemetry (VEST) Schema</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training-quantization-quality-impact" data-type="Concept" data-letter="Q">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training-quantization-quality-impact">Quality impact</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -3431,7 +3432,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-unit-economics-cost-drivers-retry-and-failure-rate">Retry and failure rate</a> <span class="tfg-badge kpi">KPI</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Unit Economics <b>&rsaquo;</b> Cost drivers <b>&rsaquo;</b> Retry and failure rate</p>
       <p class="tfg-def">Work paid for twice, which links quality engineering directly to unit cost.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-4-scrap-friction-and-rework">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-4-scrap-friction-and-rework">Value Evidence for Spend and Telemetry (VEST) Schema</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-consumption-optimization-caching-cache-measurement-reuse-ratio" data-type="KPI" data-letter="R">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-optimization-caching-cache-measurement-reuse-ratio">Reuse ratio</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -3962,7 +3963,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-practices-tag-propagation">Tag propagation</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Observability <b>&rsaquo;</b> Practices <b>&rsaquo;</b> Tag propagation</p>
       <p class="tfg-def">Carrying attribution tags such as caller, team, and workload from the caller through gateways to the billing record, alongside trace context, without which attribution breaks at the first hop.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#proposal">AI Value Data Layer</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/insights/ai-value-data-layer/#proposal">AI Value Data Layer</a>, <a href="https://www.tokeneconomics.com/projects/vest/focus-otel-semconv/#3-1-where-attributes-go">FOCUS Semantic Conventions for OpenTelemetry</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-serving-performance-tail-latency" data-type="KPI" data-letter="T">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-performance-tail-latency">Tail latency</a> <span class="tfg-badge kpi">KPI</span></h3>
@@ -4192,7 +4193,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-telemetry-sources-traces">Traces</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Observability <b>&rsaquo;</b> Telemetry sources <b>&rsaquo;</b> Traces</p>
       <p class="tfg-def">Per-request spans across services, the only way to attribute cost inside a multi-step agent run.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-3-aggregation-allocation">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-3-aggregation-allocation">Value Evidence for Spend and Telemetry (VEST) Schema</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-training" data-type="Concept" data-letter="T">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-training">Training</a> <span class="tfg-badge concept">Concept</span></h3>
@@ -4389,6 +4390,12 @@
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Serving <b>&rsaquo;</b> Reliability <b>&rsaquo;</b> Version and weight rollout</p>
       <p class="tfg-def">Changing model versions without downtime, and the cost of running two versions during a cutover.</p>
     </article>
+    <article class="tfg-entry" id="tfg-tokenomics-consumption-observability-standards-open-specifications-vest" data-type="Concept" data-letter="V">
+      <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-consumption-observability-standards-open-specifications-vest">VEST</a> <span class="tfg-badge concept">Concept</span></h3>
+      <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Consumption <b>&rsaquo;</b> Observability <b>&rsaquo;</b> Standards / Open Specifications <b>&rsaquo;</b> VEST</p>
+      <p class="tfg-def">Value Evidence for Spend and Telemetry: a Tokenomics Foundation proposal for a FOCUS-aligned data model that joins five datasets (cost and usage, telemetry, task, outcome, value) so AI spend can be traced through the work it served to verified results and their worth. Its focus.* attributes put the join keys on OpenTelemetry spans, and its outcome and value data feed Business Outcomes.</p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/vest/">Value Evidence for Spend and Telemetry (VEST) Project</a>, <a href="https://www.tokeneconomics.com/projects/vest/schema/#1-1-five-datasets">Value Evidence for Spend and Telemetry (VEST) Schema</a>, <a href="https://www.tokeneconomics.com/projects/vest/focus-otel-semconv/#1-2-where-this-fits">FOCUS Semantic Conventions for OpenTelemetry</a></p>
+    </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-model-architecture-modality-video" data-type="Concept" data-letter="V">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-model-architecture-modality-video">Video</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Production <b>&rsaquo;</b> Model / Architecture <b>&rsaquo;</b> Modality <b>&rsaquo;</b> Video</p>
@@ -4547,7 +4554,7 @@
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-value-business-case-workloads-use-cases">Workloads / Use Cases</a> <span class="tfg-badge concept">Concept</span></h3>
       <p class="tfg-path">Tokenomics <b>&rsaquo;</b> Value <b>&rsaquo;</b> Business Case <b>&rsaquo;</b> Workloads / Use Cases</p>
       <p class="tfg-def">The unit at which value is attributed: a named workload with an owner, best framed as a workflow or business process rather than a single-shot, single-user task. The same unit anchors the cost side under Consumption; here it is the boundary the outcome is measured at, and a use case is its business-facing view.</p>
-      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/value-attribution-data-architecture/#2-6-attribution-modes">Value Attribution Data Architecture</a></p>
+      <p class="tfg-seen"><span>As seen in:</span> <a href="https://www.tokeneconomics.com/projects/vest/schema/#2-6-attribution-modes">Value Evidence for Spend and Telemetry (VEST) Schema</a></p>
     </article>
     <article class="tfg-entry" id="tfg-tokenomics-production-serving-kv-cache-cache-management-hierarchical-kv-cache-write-policy" data-type="Concept" data-letter="W">
       <h3 class="tfg-term"><a class="tfg-termlink" href="#tokenomics-production-serving-kv-cache-cache-management-hierarchical-kv-cache-write-policy">Write policy</a> <span class="tfg-badge concept">Concept</span></h3>
